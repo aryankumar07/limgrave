@@ -14,3 +14,9 @@ export function getNextProject(slug: string): Project {
   const i = projects.findIndex((p) => p.slug === slug);
   return projects[(i + 1) % projects.length];
 }
+
+/** True for `/project/<known-slug>` (optional trailing slash). Used by proxy.ts to 404 early. */
+export function isKnownProjectPath(pathname: string): boolean {
+  const m = /^\/project\/([^/]+)\/?$/.exec(pathname);
+  return !!m && projects.some((p) => p.slug === decodeURIComponent(m[1]));
+}

@@ -57,3 +57,16 @@ describe("picsum", () => {
     });
   });
 });
+
+describe("isKnownProjectPath", () => {
+  it("accepts known project slugs, with or without a trailing slash", async () => {
+    const { isKnownProjectPath } = await import("./projects");
+    expect(isKnownProjectPath("/project/project-one")).toBe(true);
+    expect(isKnownProjectPath("/project/project-one/")).toBe(true);
+  });
+  it("rejects unknown slugs and deeper paths", async () => {
+    const { isKnownProjectPath } = await import("./projects");
+    expect(isKnownProjectPath("/project/nope")).toBe(false);
+    expect(isKnownProjectPath("/project/project-one/extra")).toBe(false);
+  });
+});

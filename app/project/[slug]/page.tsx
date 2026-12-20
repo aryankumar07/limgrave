@@ -1,23 +1,30 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { getProjects } from "@/lib/projects";
+import { ProjectContent } from "@/components/project/ProjectContent";
+import { ScrollPercent } from "@/components/project/ScrollPercent";
+import { site } from "@/content/site";
+import { getProject, getProjects } from "@/lib/projects";
 
-// STUB (Task 3) — replaced in Task 9.
 export function generateStaticParams() {
   return getProjects().map((p) => ({ slug: p.slug }));
 }
 
-export default async function ProjectPage({ params }: PageProps<"/project/[slug]">) {
-  const { slug } = await params;
+export async function generateMetadata({ params }: PageProps<"/project/[slug]">): Promise<Metadata> {
+  const project = getProject((await params).slug);
+  if (!project) return {};
+  return { title: `${project.title} — ${site.name}`, description: project.teaser };
+}
+
+export default function ProjectPage({ params }: PageProps<"/project/[slug]">) {
   return (
     <PageTransition>
       <SmoothScroll />
-      <main className="p-8">
-        <h1 className="t-h1">Project stub: {slug}</h1>
-        <Link href="/information">to information</Link> · <Link href="/">home</Link>
-        <div style={{ height: "300vh" }} />
-      </main>
+      <ScrollPercent />
+      <Suspense fallback={<main className="project min-h-svh" />}>
+        <ProjectContent params={params} />
+      </Suspense>
     </PageTransition>
   );
 }
