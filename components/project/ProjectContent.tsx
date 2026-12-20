@@ -30,7 +30,7 @@ export async function ProjectContent({ params }: { params: Promise<{ slug: strin
       </header>
 
       <Reveal kind="image" className="project-hero pic">
-        <Image src={project.hero.src} alt={project.hero.alt} width={project.hero.w} height={project.hero.h} sizes="100vw" priority />
+        <Image src={project.hero.src} alt={project.hero.alt} width={project.hero.w} height={project.hero.h} sizes="100vw" preload />
       </Reveal>
 
       <Reveal kind="text" className="project-lede">

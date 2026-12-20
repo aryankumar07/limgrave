@@ -1,4 +1,5 @@
 import type { Project } from "@/content/types";
+import { linkHref, linkLabel } from "@/lib/linkLabel";
 
 /** Label/value rows; only the fields a project fills in are shown. */
 export function Meta({ project }: { project: Project }) {
@@ -12,8 +13,8 @@ export function Meta({ project }: { project: Project }) {
   if (project.link) {
     rows.push([
       "Link",
-      <a key="l" href={project.link} target="_blank" rel="noreferrer" className="u-link italic" data-cursor="link">
-        {new URL(project.link).hostname.replace(/^www\./, "")} ↗
+      <a key="l" href={linkHref(project.link)} target="_blank" rel="noreferrer" className="u-link italic" data-cursor="link">
+        {linkLabel(project.link)} ↗
       </a>,
     ]);
   }

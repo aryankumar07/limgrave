@@ -1,7 +1,8 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { cutFamily } from "@/lib/cuts";
 import { DEGRADE_CUTS, influence, levelToCut } from "@/lib/degrade";
+import { emWidths } from "@/lib/emWidths";
 import { gsap } from "@/lib/gsap";
 import { onIntroDone } from "@/lib/intro";
 import { isFinePointerDesktop, prefersReducedMotion } from "@/lib/media";
@@ -115,10 +116,8 @@ export function HeroName({ text, tagline, skipIntro = false, className = "" }: P
       });
     };
 
-    const onResize = () => {
-      lockWidths(spans);
-      measure();
-    };
+    // Widths are locked in em, so a resize only needs fresh letter positions.
+    const onResize = measure;
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", measure, { passive: true });
@@ -134,10 +133,18 @@ export function HeroName({ text, tagline, skipIntro = false, className = "" }: P
   return (
     <div className={`hero-name ${className}`}>
       <h1 ref={h1} aria-label={text} className="t-display">
-        {Array.from(text).map((ch, i) => (
-          <span key={i} aria-hidden className="hero-letter">
-            {ch === " " ? "\u00a0" : ch}
-          </span>
+        {text.split(" ").map((word, w, words) => (
+          <Fragment key={w}>
+            {/* Words never break inside; lines may break between them. */}
+            <span className="hero-word" aria-hidden>
+              {Array.from(word).map((ch, i) => (
+                <span key={i} className="hero-letter">
+                  {ch}
+                </span>
+              ))}
+            </span>
+            {w < words.length - 1 ? " " : null}
+          </Fragment>
         ))}
       </h1>
       {tagline ? <p className="hero-tagline t-header">{tagline}</p> : null}
@@ -145,16 +152,21 @@ export function HeroName({ text, tagline, skipIntro = false, className = "" }: P
   );
 }
 
-/** Fix each letter's width to its Regular-cut width so cut swaps never reflow. */
+/**
+ * Fix each letter's width to its Regular-cut width so cut swaps never reflow. Stored in
+ * em, so the lock stays right when the font size changes (resize, phone rotation).
+ */
 function lockWidths(spans: HTMLSpanElement[]) {
+  if (!spans.length) return;
   const saved = spans.map((s) => s.style.fontFamily);
   spans.forEach((s) => {
     s.style.width = "";
     s.style.fontFamily = "";
   });
-  const widths = spans.map((s) => s.getBoundingClientRect().width);
+  const fontSize = parseFloat(getComputedStyle(spans[0]).fontSize) || 16;
+  const widths = emWidths(spans.map((s) => s.getBoundingClientRect().width), fontSize);
   spans.forEach((s, i) => {
-    s.style.width = `${widths[i].toFixed(2)}px`;
+    s.style.width = widths[i];
     s.style.fontFamily = saved[i];
   });
 }

@@ -3,7 +3,9 @@ import Link from "next/link";
 import type { Project } from "@/content/types";
 
 /** One project on the home canvas. The engine positions it; CSS sizes the media by aspect ratio. */
-export function Tile({ project, index }: { project: Project; index: number }) {
+type Props = { project: Project; index: number; duplicate?: boolean };
+
+export function Tile({ project, index, duplicate = false }: Props) {
   const { cover } = project;
   // The image is decorative here: the link is named by the title and tags below it.
   return (
@@ -13,6 +15,8 @@ export function Tile({ project, index }: { project: Project; index: number }) {
       data-cursor="view"
       data-index={index}
       draggable={false}
+      aria-hidden={duplicate || undefined}
+      tabIndex={duplicate ? -1 : undefined}
     >
       <span className="tile-media" style={{ aspectRatio: `${cover.w} / ${cover.h}` }}>
         <span className="tile-inner">
@@ -22,7 +26,7 @@ export function Tile({ project, index }: { project: Project; index: number }) {
             fill
             sizes="(max-width: 768px) 78vw, 360px"
             draggable={false}
-            priority={index < 4}
+            preload={index < 4}
           />
         </span>
       </span>

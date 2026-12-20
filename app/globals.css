@@ -633,3 +633,19 @@ html[data-js] .split-inner {
   gap: 8px 28px;
   font-size: clamp(22px, 2.4vw, 34px);
 }
+
+/* Review fixes: words never break inside; long captions stay on one line. */
+.hero-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.tile-caption {
+  overflow: hidden;
+}
+.tile-title,
+.tile-caption .t-label {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

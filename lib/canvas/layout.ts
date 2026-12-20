@@ -6,6 +6,8 @@ export type Layout = { slots: Slot[]; period: { x: number; y: number } };
 
 /** Height reserved under each media box for its caption (title + tags). */
 export const CAPTION_H = 48;
+/** Extra period beyond viewport + tile so parallax drift (±24px) never shows a tile wrapping. */
+export const PARALLAX_MARGIN = 48;
 const HEADER_SPACE = 96;
 
 /** Value in [-period/2, period/2); identity when period is 0. */
@@ -42,8 +44,8 @@ export function exploreLayout(aspects: number[], vp: Viewport): Layout {
   const w = Math.min(300, Math.max(160, vp.w * 0.16));
   const heights = aspects.map((a) => w / a);
   const maxH = Math.max(...heights) + CAPTION_H;
-  const colPitch = Math.max(w * 1.8, (vp.w + w) / cols + 1);
-  const rowPitch = Math.max(maxH + 90, (vp.h + maxH) / rows + 1);
+  const colPitch = Math.max(w * 1.8, (vp.w + w + PARALLAX_MARGIN) / cols + 1);
+  const rowPitch = Math.max(maxH + 90, (vp.h + maxH + PARALLAX_MARGIN) / rows + 1);
   const period = { x: cols * colPitch, y: rows * rowPitch };
   const stagger = [0, 0.35, 0.12, 0.5];
   const jx = 0.08 * (colPitch - w);
@@ -90,7 +92,7 @@ export function gridLayout(aspects: number[], vp: Viewport): Layout {
     return { x: x0 + col * (colW + gap), y: rowTop[row] + (mediaMax - h) / 2, w: colW, h, plane: plane(i), row };
   });
   const sum = rowH.reduce((a, b) => a + b, 0);
-  return { slots, period: { x: 0, y: Math.max(sum, vp.h + Math.max(...rowH) + 1) } };
+  return { slots, period: { x: 0, y: Math.max(sum, vp.h + Math.max(...rowH) + PARALLAX_MARGIN + 1) } };
 }
 
 export function listLayout(aspects: number[], vp: Viewport): Layout {
@@ -105,7 +107,7 @@ export function listLayout(aspects: number[], vp: Viewport): Layout {
       return s;
     });
     const maxH = Math.max(...slots.map((s) => s.h)) + CAPTION_H;
-    return { slots, period: { x: 0, y: Math.max(y - HEADER_SPACE, vp.h + maxH + 1) } };
+    return { slots, period: { x: 0, y: Math.max(y - HEADER_SPACE, vp.h + maxH + PARALLAX_MARGIN + 1) } };
   }
   const h = vp.h * 0.42;
   const gap = 40;
@@ -117,7 +119,7 @@ export function listLayout(aspects: number[], vp: Viewport): Layout {
     return s;
   });
   const maxW = Math.max(...slots.map((s) => s.w));
-  return { slots, period: { x: Math.max(x - gap, vp.w + maxW + 1), y: 0 } };
+  return { slots, period: { x: Math.max(x - gap, vp.w + maxW + PARALLAX_MARGIN + 1), y: 0 } };
 }
 
 export const LAYOUTS: Record<View, (aspects: number[], vp: Viewport) => Layout> = {

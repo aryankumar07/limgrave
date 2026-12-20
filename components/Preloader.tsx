@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cutFamily } from "@/lib/cuts";
 import { gsap } from "@/lib/gsap";
-import { PRELOADER_KEY, markIntroDone } from "@/lib/intro";
+import { PRELOADER_KEY, markHydrated, markIntroDone } from "@/lib/intro";
 
 const COUNT_S = 1.6;
 const WIPE_S = 0.9;
@@ -19,6 +19,7 @@ export function Preloader({ name }: { name: string }) {
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
+    markHydrated();
     const html = document.documentElement;
     if (!html.dataset.preloading) {
       markIntroDone();

@@ -2,6 +2,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { CAPTION_H, LAYOUTS, centreOffset, wrapRange, type Layout, type View, type Viewport } from "@/lib/canvas/layout";
 import { canvasStore, initialView } from "@/lib/canvas/store";
+import { shouldBlockClick } from "@/lib/canvas/tiles";
 import { gsap, Observer } from "@/lib/gsap";
 import { onIntroDone } from "@/lib/intro";
 import { isFinePointerDesktop, prefersReducedMotion } from "@/lib/media";
@@ -17,7 +18,6 @@ const PARALLAX_INNER = 4; // % inside the media frame
 const MORPH_S = 0.9;
 const MORPH_STAGGER = 0.012;
 const TOUCH_INERTIA_S = 0.35;
-const DRAG_CLICK_GUARD = 6; // px moved before a release stops counting as a click
 
 const readVp = (): Viewport => ({ w: window.innerWidth, h: window.innerHeight, mobile: window.innerWidth < 768 });
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -166,10 +166,11 @@ export function useCanvasEngine(
       },
     });
     const guardClick = (e: MouseEvent) => {
-      if (dragged > DRAG_CLICK_GUARD) {
+      if (shouldBlockClick(dragged, e.detail)) {
         e.preventDefault();
         e.stopPropagation();
       }
+      dragged = 0;
     };
     const onPointer = (e: PointerEvent) => {
       mouse.x = (e.clientX / vp.w) * 2 - 1;
