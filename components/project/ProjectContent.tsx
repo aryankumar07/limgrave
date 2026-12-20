@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { InlineScript } from "@/components/InlineScript";
 import { getNextProject, getProject } from "@/lib/projects";
 import { themeScript } from "@/lib/projectTheme";
 import { Blocks } from "./Blocks";
@@ -19,7 +20,7 @@ export async function ProjectContent({ params }: { params: Promise<{ slug: strin
 
   return (
     <main className="project">
-      <script dangerouslySetInnerHTML={{ __html: themeScript(bg, fg) }} />
+      <InlineScript html={themeScript(bg, fg)} />
       <ProjectTheme bg={bg} fg={fg} />
       <header className="project-intro">
         <SplitTitle text={project.title} className="t-h1 project-title" />

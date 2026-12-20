@@ -126,3 +126,31 @@ describe("gridLayout order", () => {
     }
   });
 });
+
+describe("centreOffset", () => {
+  it("returns the offset that puts a slot in the middle of the viewport", async () => {
+    const { centreOffset } = await import("./layout");
+    const vp = VIEWPORTS[0];
+    const layout = exploreLayout(ASPECTS, vp);
+    for (const start of [{ x: 0, y: 0 }, { x: 900, y: -350 }, { x: -2400, y: 1700 }]) {
+      for (const s of layout.slots) {
+        const off = centreOffset(s, layout, start, vp);
+        const x = wrapRange(s.x, off.x, layout.period.x, vp.w, s.w);
+        const y = wrapRange(s.y, off.y, layout.period.y, vp.h, s.h + CAPTION_H);
+        expect(x + s.w / 2).toBeCloseTo(vp.w / 2, 5);
+        expect(y + (s.h + CAPTION_H) / 2).toBeCloseTo(vp.h / 2, 5);
+        // moves by the shortest wrapped distance, never more than half a period
+        expect(Math.abs(off.x - start.x)).toBeLessThanOrEqual(layout.period.x / 2 + 1e-6);
+        expect(Math.abs(off.y - start.y)).toBeLessThanOrEqual(layout.period.y / 2 + 1e-6);
+      }
+    }
+  });
+
+  it("leaves an axis alone when its period is 0", async () => {
+    const { centreOffset } = await import("./layout");
+    const vp = VIEWPORTS[0];
+    const layout = gridLayout(ASPECTS, vp); // period.x === 0
+    const off = centreOffset(layout.slots[2], layout, { x: 37, y: 0 }, vp);
+    expect(off.x).toBe(37);
+  });
+});

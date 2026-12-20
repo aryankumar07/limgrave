@@ -10,8 +10,8 @@ import { PixelTrail } from "@/components/cursor/PixelTrail";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Your Name — Design & Creative Development",
-  description: "Portfolio of Your Name.",
+  title: `${site.name} — ${site.tagline}`,
+  description: `Portfolio of ${site.name}: ${site.tagline.toLowerCase()}.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

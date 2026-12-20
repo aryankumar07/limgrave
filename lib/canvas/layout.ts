@@ -125,3 +125,19 @@ export const LAYOUTS: Record<View, (aspects: number[], vp: Viewport) => Layout> 
   grid: gridLayout,
   list: listLayout,
 };
+
+/**
+ * Offset that centres `slot` in the viewport, reached by the shortest wrapped move
+ * from `from`. Axes with no period (no wrapping) are left unchanged.
+ */
+export function centreOffset(slot: Slot, layout: Layout, from: { x: number; y: number }, vp: Viewport) {
+  const axis = (pos: number, off: number, period: number, view: number, size: number) => {
+    if (!period) return off;
+    const now = wrapRange(pos, off, period, view, size);
+    return off + view / 2 - (now + size / 2);
+  };
+  return {
+    x: axis(slot.x, from.x, layout.period.x, vp.w, slot.w),
+    y: axis(slot.y, from.y, layout.period.y, vp.h, slot.h + CAPTION_H),
+  };
+}

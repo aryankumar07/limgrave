@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, type RefObject } from "react";
-import { CAPTION_H, LAYOUTS, wrapRange, type Layout, type View, type Viewport } from "@/lib/canvas/layout";
+import { CAPTION_H, LAYOUTS, centreOffset, wrapRange, type Layout, type View, type Viewport } from "@/lib/canvas/layout";
 import { canvasStore, initialView } from "@/lib/canvas/store";
 import { gsap, Observer } from "@/lib/gsap";
 import { onIntroDone } from "@/lib/intro";
@@ -175,12 +175,18 @@ export function useCanvasEngine(
       mouse.x = (e.clientX / vp.w) * 2 - 1;
       mouse.y = (e.clientY / vp.h) * 2 - 1;
     };
+    // Keyboard focus glides the focused tile to the centre (from the *target* offset, so
+    // fast repeated Tabs don't drift). Focus also makes the browser scroll this
+    // overflow:hidden box to reveal the tile; pin that scroll at 0.
     const onFocus = (e: FocusEvent) => {
       const i = tiles.indexOf((e.target as HTMLElement).closest(".tile") as HTMLElement);
       if (i < 0 || morph) return;
-      const p = place(i);
-      const s = layout.slots[i];
-      move(vp.w / 2 - (p.x + s.w / 2), vp.h / 2 - (p.y + (s.h + CAPTION_H) / 2));
+      const next = centreOffset(layout.slots[i], layout, target, vp);
+      target.x = next.x;
+      target.y = next.y;
+    };
+    const pinScroll = () => {
+      if (root.scrollTop || root.scrollLeft) root.scrollTo(0, 0);
     };
     let resizeRaf = 0;
     const onResize = () => {
@@ -201,6 +207,7 @@ export function useCanvasEngine(
 
     root.addEventListener("click", guardClick, true);
     root.addEventListener("focusin", onFocus);
+    root.addEventListener("scroll", pinScroll, { passive: true });
     window.addEventListener("pointermove", onPointer, { passive: true });
     window.addEventListener("resize", onResize);
     gsap.ticker.add(tick);
@@ -235,6 +242,7 @@ export function useCanvasEngine(
       cancelAnimationFrame(resizeRaf);
       root.removeEventListener("click", guardClick, true);
       root.removeEventListener("focusin", onFocus);
+      root.removeEventListener("scroll", pinScroll);
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("resize", onResize);
       canvasStore.view = view;
