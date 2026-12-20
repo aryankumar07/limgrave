@@ -187,3 +187,29 @@ img {
 .u-link[aria-current="page"] {
   pointer-events: none;
 }
+
+/* ── Preloader ──────────────────────────────────────────── */
+.preloader {
+  display: none;
+}
+html[data-preloading] {
+  overflow: hidden;
+}
+html[data-preloading] .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 24px 12px;
+  background: var(--bg);
+  color: var(--fg);
+  clip-path: inset(0% 0% 0% 0%);
+}
+.preloader-num {
+  align-self: flex-end;
+  font-size: clamp(96px, 22vw, 360px);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+}

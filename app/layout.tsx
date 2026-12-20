@@ -4,6 +4,8 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import { ThemeScript } from "@/components/ThemeScript";
 import { Header } from "@/components/header/Header";
+import { Preloader } from "@/components/Preloader";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Your Name — Design & Creative Development",
@@ -17,6 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeScript />
       </head>
       <body>
+        <Preloader name={site.name} />
         <Header />
         {children}
       </body>
