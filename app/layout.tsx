@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/lib/fonts";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { ThemeScript } from "@/components/ThemeScript";
 
