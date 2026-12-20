@@ -3,6 +3,7 @@ import "@/lib/fonts";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { ThemeScript } from "@/components/ThemeScript";
+import { Header } from "@/components/header/Header";
 
 export const metadata: Metadata = {
   title: "Your Name — Design & Creative Development",
@@ -15,7 +16,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <ThemeScript />
       </head>
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

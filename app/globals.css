@@ -143,3 +143,47 @@ img {
     animation-delay: 0s !important;
   }
 }
+
+/* ── Header ─────────────────────────────────────────────── */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  height: var(--header-h);
+  padding: 0 24px;
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.site-header a,
+.site-header button {
+  pointer-events: auto;
+}
+
+/* Underline that grows from the left; stays on the current page's link. */
+.u-link {
+  position: relative;
+}
+.u-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 400ms var(--ease);
+}
+.u-link:hover::after,
+.u-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.u-link[aria-current="page"] {
+  pointer-events: none;
+}
