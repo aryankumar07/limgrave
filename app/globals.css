@@ -284,3 +284,103 @@ html[data-js] .hero-letter {
   margin-top: 0.6em;
   color: var(--fg-2);
 }
+
+/* ── Home canvas ────────────────────────────────────────── */
+html.is-home {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+/* No-JS fallback: the name, then a plain grid of tiles. */
+.home-name {
+  padding: 120px 24px 40px;
+}
+.home-canvas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 48px 32px;
+  padding: 0 24px 120px;
+}
+.tile {
+  display: block;
+}
+.tile-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+.tile-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.tile-inner img {
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.tile:hover .tile-inner img,
+.tile:focus-visible .tile-inner img {
+  transform: scale(1.08);
+}
+.tile-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 48px;
+  padding-top: 10px;
+  text-align: center;
+}
+.tile-title {
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* With JS: a fixed, non-scrolling canvas over a centred name. */
+html[data-js] .home-name {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  pointer-events: none;
+}
+html[data-js] .home-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+html[data-js] .home-canvas .tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  will-change: transform;
+}
+html[data-js] .home-canvas .tile-inner {
+  transform: scale(1.1);
+}
+html[data-js] .home-canvas .tile:focus-visible {
+  outline-offset: 6px;
+}
+
+.view-switch {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 50;
+  display: flex;
+  gap: 22px;
+  transform: translateX(-50%);
+  color: #fff;
+  mix-blend-mode: difference;
+}
+html:not([data-js]) .view-switch {
+  display: none;
+}

@@ -1,16 +1,13 @@
-import Link from "next/link";
+import { HomeCanvas } from "@/components/home/HomeCanvas";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { HeroName } from "@/components/name/HeroName";
 import { site } from "@/content/site";
+import { getProjects } from "@/lib/projects";
 
 export default function Home() {
   return (
     <PageTransition>
-      <main className="grid min-h-svh place-items-center">
-        <HeroName text={site.name} tagline={site.tagline} />
-        <Link href="/information" data-cursor="view" className="fixed bottom-8 left-8">
-          information (view cursor test)
-        </Link>
+      <main className="home">
+        <HomeCanvas projects={getProjects()} name={site.name} tagline={site.tagline} />
       </main>
     </PageTransition>
   );
