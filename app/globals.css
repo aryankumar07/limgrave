@@ -213,3 +213,74 @@ html[data-preloading] .preloader {
   line-height: 0.8;
   letter-spacing: -0.03em;
 }
+
+/* ── Cursor + pixel trail ───────────────────────────────── */
+.pixel-trail {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.cursor-disc {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff;
+  transform: scale(0.11);
+  transition: transform 450ms var(--ease);
+}
+.cursor[data-mode="link"] .cursor-disc {
+  transform: scale(0.28);
+}
+.cursor[data-mode="view"] .cursor-disc,
+.cursor[data-mode="drag"] .cursor-disc {
+  transform: scale(1);
+}
+.cursor-label {
+  color: #000;
+  opacity: 0;
+  transition: opacity 250ms var(--ease);
+}
+.cursor[data-mode="view"] .cursor-label,
+.cursor[data-mode="drag"] .cursor-label {
+  opacity: 1;
+}
+html.has-cursor [data-cursor="view"],
+html.has-cursor [data-cursor="drag"] {
+  cursor: none;
+}
+
+/* ── Hero name ──────────────────────────────────────────── */
+.hero-name {
+  text-align: center;
+}
+.hero-letter {
+  display: inline-block;
+  text-align: center;
+  white-space: pre;
+}
+/* With JS, letters start hidden and the intro reveals them. */
+html[data-js] .hero-letter {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] .hero-letter {
+    opacity: 1;
+  }
+}
+.hero-tagline {
+  margin-top: 0.6em;
+  color: var(--fg-2);
+}

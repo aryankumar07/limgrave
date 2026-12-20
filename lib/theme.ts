@@ -8,6 +8,6 @@ export function resolveTheme(stored: string | null, prefersDark: boolean): Theme
 }
 
 /** Runs before first paint (inlined in <head>); mirrors resolveTheme. */
-export const themeInitScript = `(function(){try{var s=null;try{s=localStorage.getItem(${JSON.stringify(
+export const themeInitScript = `(function(){document.documentElement.dataset.js='1';try{var s=null;try{s=localStorage.getItem(${JSON.stringify(
   THEME_KEY,
 )})}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=(s==='light'||s==='dark')?s:(d?'dark':'light')}catch(e){}})();`;

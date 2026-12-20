@@ -5,6 +5,8 @@ import "./globals.css";
 import { ThemeScript } from "@/components/ThemeScript";
 import { Header } from "@/components/header/Header";
 import { Preloader } from "@/components/Preloader";
+import { Cursor } from "@/components/cursor/Cursor";
+import { PixelTrail } from "@/components/cursor/PixelTrail";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -19,9 +21,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeScript />
       </head>
       <body>
+        <PixelTrail />
         <Preloader name={site.name} />
         <Header />
         {children}
+        <Cursor />
       </body>
     </html>
   );
