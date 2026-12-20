@@ -1,7 +1,3 @@
 export default function Home() {
-  return (
-    <div>
-      Hello world
-    </div>
-  );
+  return <h1 className="t-display p-8">Your Name</h1>;
 }
