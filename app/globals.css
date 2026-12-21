@@ -220,14 +220,14 @@ html[data-preloading] .preloader {
 }
 
 /* ── Cursor (components/cursor) ─────────────────────────── */
-html.has-ink-cursor,
-html.has-ink-cursor * {
+html.has-custom-cursor,
+html.has-custom-cursor * {
   cursor: none !important;
 }
-html.has-ink-cursor :is(input, textarea, select, [contenteditable="true"]) {
+html.has-custom-cursor :is(input, textarea, select, [contenteditable="true"]) {
   cursor: auto !important;
 }
-.ink-cursor {
+.cursor-root {
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -235,59 +235,73 @@ html.has-ink-cursor :is(input, textarea, select, [contenteditable="true"]) {
   opacity: 0;
   transition: opacity 200ms var(--ease);
 }
-.ink-cursor[data-visible] {
+.cursor-root[data-visible] {
   opacity: 1;
 }
-.ink-cursor-canvas {
-  position: absolute;
+/* The smoke sits behind all content: <html> paints the page colour, body is transparent. */
+.cursor-smoke {
+  position: fixed;
   inset: 0;
+  z-index: -1;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
-.ink-cursor-cross,
-.ink-cursor-dot {
+.cursor-cross,
+.cursor-dot {
   position: absolute;
   top: 0;
   left: 0;
   will-change: transform;
 }
-/* 15 px crosshair of 1 px lines; InkCursor offsets it by 7 px so the lines cross on the pointer. */
-.ink-cursor-cross {
+/* 15 px crosshair of 1 px lines; SmokeCursor offsets it by 7 px so the lines cross on the pointer. */
+.cursor-cross {
   width: 15px;
   height: 15px;
 }
-.ink-cursor-cross::before,
-.ink-cursor-cross::after {
+.cursor-cross::before,
+.cursor-cross::after {
   content: "";
   position: absolute;
   background: var(--cursor-color);
 }
-.ink-cursor-cross::before {
+.cursor-cross::before {
   left: 0;
   top: 7px;
   width: 15px;
   height: 1px;
 }
-.ink-cursor-cross::after {
+.cursor-cross::after {
   left: 7px;
   top: 0;
   width: 1px;
   height: 15px;
 }
-.ink-cursor-dot {
+.cursor-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--cursor-color);
 }
-::view-transition-group(ink-cursor) {
+/* High-contrast modes repaint backgrounds, which would erase the crosshair: use the system cursor. */
+@media (forced-colors: active) {
+  .cursor-root,
+  .cursor-smoke {
+    display: none;
+  }
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: auto !important;
+  }
+}
+::view-transition-group(site-cursor) {
   animation: none;
   z-index: 1000;
 }
-::view-transition-old(ink-cursor) {
+::view-transition-old(site-cursor) {
   display: none;
 }
-::view-transition-new(ink-cursor) {
+::view-transition-new(site-cursor) {
   animation: none;
 }
 
