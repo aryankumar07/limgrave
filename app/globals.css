@@ -220,14 +220,14 @@ html[data-preloading] .preloader {
 }
 
 /* ── Cursor (components/cursor) ─────────────────────────── */
-html.has-dot-cursor,
-html.has-dot-cursor * {
+html.has-ink-cursor,
+html.has-ink-cursor * {
   cursor: none !important;
 }
-html.has-dot-cursor :is(input, textarea, select, [contenteditable="true"]) {
+html.has-ink-cursor :is(input, textarea, select, [contenteditable="true"]) {
   cursor: auto !important;
 }
-.dot-cursor {
+.ink-cursor {
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -235,31 +235,59 @@ html.has-dot-cursor :is(input, textarea, select, [contenteditable="true"]) {
   opacity: 0;
   transition: opacity 200ms var(--ease);
 }
-.dot-cursor[data-visible] {
+.ink-cursor[data-visible] {
   opacity: 1;
 }
-.dot-cursor-dot {
+.ink-cursor-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ink-cursor-cross,
+.ink-cursor-dot {
   position: absolute;
   top: 0;
   left: 0;
-  border-radius: 50%;
-  background: var(--cursor-color);
   will-change: transform;
 }
-.dot-cursor-main {
-  transition: scale 150ms var(--ease);
+/* 15 px crosshair of 1 px lines; InkCursor offsets it by 7 px so the lines cross on the pointer. */
+.ink-cursor-cross {
+  width: 15px;
+  height: 15px;
 }
-.dot-cursor[data-pressed] .dot-cursor-main {
-  scale: 0.7;
+.ink-cursor-cross::before,
+.ink-cursor-cross::after {
+  content: "";
+  position: absolute;
+  background: var(--cursor-color);
 }
-::view-transition-group(dot-cursor) {
+.ink-cursor-cross::before {
+  left: 0;
+  top: 7px;
+  width: 15px;
+  height: 1px;
+}
+.ink-cursor-cross::after {
+  left: 7px;
+  top: 0;
+  width: 1px;
+  height: 15px;
+}
+.ink-cursor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cursor-color);
+}
+::view-transition-group(ink-cursor) {
   animation: none;
   z-index: 1000;
 }
-::view-transition-old(dot-cursor) {
+::view-transition-old(ink-cursor) {
   display: none;
 }
-::view-transition-new(dot-cursor) {
+::view-transition-new(ink-cursor) {
   animation: none;
 }
 
