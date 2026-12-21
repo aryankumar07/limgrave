@@ -11,22 +11,22 @@ export const SMOKE = {
   /** Pressure kept between frames (0…1); higher = smoother, swirlier flow. */
   pressure: 0.8,
   /** Vorticity confinement: how hard eddies curl. */
-  curl: 10,
+  curl: 7,
   /** Per-second decay rates (value / (1 + rate·dt) each frame). */
-  velocityDissipation: 0.6,
-  densityDissipation: 1,
+  velocityDissipation: 1,
+  densityDissipation: 1.4,
   /** Splat radius in percent of the short side (squared-gaussian width). */
-  splatRadius: 0.22,
+  splatRadius: 0.12,
   /** Multiplier from pointer travel (uv per frame) to fluid velocity. */
-  force: 3000,
+  force: 2000,
   /** Smoke density added per moving frame; opacity is 1 − e^(−density·opacity), so overlapping
    *  splats build a solid core without ever turning a different colour. */
-  density: 0.12,
+  density: 0.16,
   opacity: 2.2,
   /** The smoke's colour: --cursor-color (#e5322d) as 0…1 RGB. */
   color: [229 / 255, 50 / 255, 45 / 255] as const,
   /** After this long without pointer movement the simulation is cleared and stops. */
-  idleMs: 4000,
+  idleMs: 3000,
 };
 
 export type Size = { w: number; h: number };

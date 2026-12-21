@@ -47,7 +47,7 @@ decided:
   native cursor is hidden only after the first move, and forced-colors mode falls back to the
   system cursor with no effect.
 
-Builder's calls: one buffer pixel per CSS pixel (soft smoke needs no hi-dpi), a 96-cell sim grid,
+Builder's calls (tightened 2026-12-22 at the owner's request: smaller plumes, less push, ~1 s fade): one buffer pixel per CSS pixel (soft smoke needs no hi-dpi), a 96-cell sim grid,
 a 256-texel dye grid, 20 pressure iterations, and opacity = 1 − e^(−density·2.2) so dense smoke
-saturates to #e5322d instead of shifting hue. After 4 s without movement the fluid is cleared and
+saturates to #e5322d instead of shifting hue. After 3 s without movement the fluid is cleared and
 the ticker stops. Without WebGL2 + EXT_color_buffer_float, only the crosshair shows.
