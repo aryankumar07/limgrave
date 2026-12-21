@@ -40,4 +40,6 @@ export type Site = {
   practice: { items: string[]; statement: string };
   clients: string[];
   recognitions: { count?: string; label: string }[];
+  /** Shown in the first-visit intro before the final "Hello" (added by code). */
+  greetings: string[];
 };

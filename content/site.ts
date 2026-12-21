@@ -42,4 +42,6 @@ export const site: Site = {
     { count: "2023–", label: "Independent designer & developer" },
     { count: "2019–23", label: "Senior designer, A Studio" },
   ],
+  // Shown before "Hello" in the first-visit intro; alternate scripts so each cut reads.
+  greetings: ["Hola", "Bonjour", "こんにちは", "Ciao", "नमस्ते", "Привет", "你好", "Olá", "안녕하세요", "Hallo", "مرحبا", "Merhaba"],
 };

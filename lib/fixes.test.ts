@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { exploreLayout, gridLayout, listLayout, CAPTION_H, PARALLAX_MARGIN, wrapRange, type Viewport } from "./canvas/layout";
 import { shouldBlockClick, tileSources } from "./canvas/tiles";
-import { preloaderGateScript } from "./intro";
+import { cancelGateOverlayTimer, introForced, preloaderGateScript } from "./intro";
 import { emWidths } from "./emWidths";
 import { linkLabel } from "./linkLabel";
 
@@ -59,7 +59,7 @@ describe("parallax margin (re-graded Minor 1: edge blink)", () => {
 describe("preloaderGateScript fail-safes (I3: slow or failed JS)", () => {
   const g = globalThis as Record<string, unknown>;
   afterEach(() => {
-    for (const k of ["document", "window", "sessionStorage", "setTimeout"]) delete g[k];
+    for (const k of ["document", "window", "sessionStorage", "setTimeout", "location"]) delete g[k];
   });
   function run(hydrated: boolean) {
     const timers: (() => void)[] = [];
@@ -83,6 +83,44 @@ describe("preloaderGateScript fail-safes (I3: slow or failed JS)", () => {
   it("keeps the JS states once hydrated", () => {
     const ds = run(true);
     expect(ds.js).toBe("1");
+  });
+  function gate(flag: string | null, search: string, reduced = false) {
+    const html = { dataset: {} as Record<string, string> };
+    g.document = { documentElement: html };
+    g.window = { matchMedia: () => ({ matches: reduced }) } as Record<string, unknown>;
+    g.sessionStorage = { getItem: () => flag };
+    g.setTimeout = () => 0;
+    g.location = { search };
+    new Function(preloaderGateScript)();
+    return html.dataset.preloading;
+  }
+  it("gate and introForced agree on which URLs force a replay", () => {
+    for (const search of ["", "?intro", "?intro=languages", "?intro=fonts", "?x=1&intro", "?introx=1", "?x=intro"]) {
+      const gateForced = gate("1", search) === "1";
+      expect([search, gateForced]).toEqual([search, introForced(search)]);
+    }
+  });
+  it("gate replays with ?intro even after the session flag is set", () => expect(gate("1", "?intro")).toBe("1"));
+  it("gate ignores other parameters", () => expect(gate("1", "?x=1")).toBeUndefined());
+  it("gate respects reduced motion over ?intro", () => expect(gate(null, "?intro", true)).toBeUndefined());
+  it("hands the 4 s overlay timer to the app once it hydrates (final review #2: slow hydration)", () => {
+    const delays: number[] = [];
+    g.document = { documentElement: { dataset: {} } };
+    g.window = { matchMedia: () => ({ matches: false }) } as Record<string, unknown>;
+    g.sessionStorage = { getItem: () => null };
+    g.setTimeout = (_fn: () => void, ms: number) => delays.push(ms);
+    new Function(preloaderGateScript)();
+    const w = g.window as Record<string, unknown>;
+    expect(delays[(w.__preloaderTimer as number) - 1]).toBe(4000);
+    const realClear = globalThis.clearTimeout;
+    const cleared: unknown[] = [];
+    g.clearTimeout = (id: unknown) => cleared.push(id);
+    try {
+      cancelGateOverlayTimer();
+    } finally {
+      g.clearTimeout = realClear;
+    }
+    expect(cleared).toEqual([w.__preloaderTimer]);
   });
 });
 

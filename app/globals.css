@@ -8,6 +8,7 @@
   --fg-3: #a7a7a7;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --header-h: 64px;
+  --cursor-color: #e5322d;
   color-scheme: light;
 }
 
@@ -35,8 +36,7 @@
 }
 
 /* ── Base ───────────────────────────────────────────────── */
-/* The page colour lives on <html> so the pixel-trail canvas (z-index:-1)
-   can sit between the page colour and the content. */
+/* The page colour lives on <html>; body stays transparent. */
 html {
   background: var(--bg);
   color: var(--fg);
@@ -200,66 +200,67 @@ html[data-preloading] .preloader {
   inset: 0;
   z-index: 100;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 22px 24px 12px;
+  align-items: center;
+  justify-content: center;
   background: var(--bg);
   color: var(--fg);
   clip-path: inset(0% 0% 0% 0%);
 }
-.preloader-num {
-  align-self: flex-end;
-  font-size: clamp(96px, 22vw, 360px);
-  line-height: 0.8;
-  letter-spacing: -0.03em;
+/* Fixed-height box so scripts with different metrics don't make the word jump. */
+.preloader-word {
+  display: flex;
+  align-items: center;
+  height: 1.25em;
+  font-family: "Redaction", serif;
+  font-size: clamp(36px, 5vw, 80px);
+  transform-origin: center;
+  line-height: 1;
+  white-space: nowrap;
+  will-change: filter, opacity;
 }
 
-/* ── Cursor + pixel trail ───────────────────────────────── */
-.pixel-trail {
+/* ── Cursor (components/cursor) ─────────────────────────── */
+html.has-dot-cursor,
+html.has-dot-cursor * {
+  cursor: none !important;
+}
+html.has-dot-cursor :is(input, textarea, select, [contenteditable="true"]) {
+  cursor: auto !important;
+}
+.dot-cursor {
   position: fixed;
   inset: 0;
-  z-index: -1;
-  width: 100vw;
-  height: 100vh;
+  z-index: 1000;
   pointer-events: none;
-}
-.cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 90;
-  pointer-events: none;
-  mix-blend-mode: difference;
-}
-.cursor-disc {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: #fff;
-  transform: scale(0.11);
-  transition: transform 450ms var(--ease);
-}
-.cursor[data-mode="link"] .cursor-disc {
-  transform: scale(0.28);
-}
-.cursor[data-mode="view"] .cursor-disc,
-.cursor[data-mode="drag"] .cursor-disc {
-  transform: scale(1);
-}
-.cursor-label {
-  color: #000;
   opacity: 0;
-  transition: opacity 250ms var(--ease);
+  transition: opacity 200ms var(--ease);
 }
-.cursor[data-mode="view"] .cursor-label,
-.cursor[data-mode="drag"] .cursor-label {
+.dot-cursor[data-visible] {
   opacity: 1;
 }
-html.has-cursor [data-cursor="view"],
-html.has-cursor [data-cursor="drag"] {
-  cursor: none;
+.dot-cursor-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: var(--cursor-color);
+  will-change: transform;
+}
+.dot-cursor-main {
+  transition: scale 150ms var(--ease);
+}
+.dot-cursor[data-pressed] .dot-cursor-main {
+  scale: 0.7;
+}
+::view-transition-group(dot-cursor) {
+  animation: none;
+  z-index: 1000;
+}
+::view-transition-old(dot-cursor) {
+  display: none;
+}
+::view-transition-new(dot-cursor) {
+  animation: none;
 }
 
 /* ── Hero name ──────────────────────────────────────────── */
