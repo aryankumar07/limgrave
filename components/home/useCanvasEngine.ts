@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, type RefObject } from "react";
+import { nextBlur } from "@/lib/canvas/blur";
 import { CAPTION_H, LAYOUTS, centreOffset, wrapRange, type Layout, type View, type Viewport } from "@/lib/canvas/layout";
 import { canvasStore, initialView } from "@/lib/canvas/store";
 import { shouldBlockClick } from "@/lib/canvas/tiles";
@@ -30,6 +31,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
  */
 export function useCanvasEngine(
   rootRef: RefObject<HTMLElement | null>,
+  nameRef: RefObject<HTMLElement | null>,
   aspects: number[],
   onViewChange: (v: View) => void,
 ): RefObject<CanvasEngine | null> {
@@ -38,6 +40,7 @@ export function useCanvasEngine(
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
+    const nameEl = nameRef.current;
     const tiles = Array.from(root.querySelectorAll<HTMLElement>(".tile"));
     const inners = tiles.map((t) => t.querySelector<HTMLElement>(".tile-inner"));
     const medias = tiles.map((t) => t.querySelector<HTMLElement>(".tile-media"));
@@ -54,6 +57,7 @@ export function useCanvasEngine(
     const mouse = { x: 0, y: 0 };
     const par = { x: 0, y: 0 };
     let now = 0;
+    let blur = 0;
     let morph: { from: Pos[]; to: Pos[]; start: number } | null = null;
     const morphS = reduced ? 0 : MORPH_S;
     const stagger = reduced ? 0 : MORPH_STAGGER;
@@ -104,8 +108,16 @@ export function useCanvasEngine(
       now = time;
       const dt = Math.min(deltaMs, 50) / 1000;
       const k = reduced ? 1 : 1 - Math.pow(1 - LERP, dt * 60);
-      current.x += (target.x - current.x) * k;
-      current.y += (target.y - current.y) * k;
+      const stepX = (target.x - current.x) * k;
+      const stepY = (target.y - current.y) * k;
+      current.x += stepX;
+      current.y += stepY;
+      // The name behind the tiles softens with the canvas speed.
+      if (nameEl && !reduced && dt) {
+        const next = nextBlur(blur, Math.hypot(stepX, stepY) / dt, dt);
+        if (next !== blur) nameEl.style.filter = next ? `blur(${next.toFixed(2)}px)` : "";
+        blur = next;
+      }
       if (parallax) {
         par.x += (mouse.x - par.x) * 0.06;
         par.y += (mouse.y - par.y) * 0.06;
@@ -239,6 +251,7 @@ export function useCanvasEngine(
       }
       tiles.forEach((t) => (t.style.opacity = "1"));
       gsap.ticker.remove(tick);
+      if (nameEl) nameEl.style.filter = "";
       observer.kill();
       cancelAnimationFrame(resizeRaf);
       root.removeEventListener("click", guardClick, true);
@@ -251,7 +264,7 @@ export function useCanvasEngine(
       canvasStore.hasVisited = true;
       engine.current = null;
     };
-  }, [rootRef, aspects, onViewChange]);
+  }, [rootRef, nameRef, aspects, onViewChange]);
 
   return engine;
 }

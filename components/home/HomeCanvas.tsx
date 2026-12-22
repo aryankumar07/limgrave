@@ -13,11 +13,12 @@ type Props = { projects: Project[]; name: string; tagline: string };
 
 export function HomeCanvas({ projects, name, tagline }: Props) {
   const root = useRef<HTMLDivElement>(null);
+  const nameRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<View>("explore");
   // Few projects are repeated so the explore field is always full (copies are hidden from AT).
   const sources = useMemo(() => tileSources(projects.length), [projects.length]);
   const aspects = useMemo(() => sources.map((i) => projects[i].cover.w / projects[i].cover.h), [sources, projects]);
-  const engine = useCanvasEngine(root, aspects, setView);
+  const engine = useCanvasEngine(root, nameRef, aspects, setView);
 
   // The home page doesn't scroll. Restored on hide (Activity) so other pages scroll.
   useLayoutEffect(() => {
@@ -28,7 +29,7 @@ export function HomeCanvas({ projects, name, tagline }: Props) {
 
   return (
     <>
-      <div className="home-name">
+      <div ref={nameRef} className="home-name">
         <HeroName text={name} tagline={tagline} skipIntro={canvasStore.hasVisited} />
       </div>
       <div ref={root} className="home-canvas">
