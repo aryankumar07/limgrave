@@ -11,10 +11,11 @@ const CROSS_HALF = 7;
 const MAX_DT = 1 / 60;
 
 /**
- * The site cursor on fine-pointer desktops: a thin red crosshair exactly on the pointer, and red
+ * The site cursor on fine-pointer desktops: a thin crosshair exactly on the pointer, and red
  * smoke the pointer stirs, drawn by a WebGL fluid simulation (smokeEngine.ts) on a canvas behind
- * the page content. Reduced motion: a plain red dot glued to the pointer, nothing else. Without
- * WebGL2: the crosshair alone. Styles are in globals.css (`.cursor-*`, `--cursor-color`).
+ * the page content. Reduced motion: a plain dot glued to the pointer, nothing else. Without
+ * WebGL2: the crosshair alone. Styles are in globals.css (`.cursor-*`); the crosshair and dot use
+ * `--cursor-color`, the page's text colour, so they follow the theme and stand out from the smoke.
  */
 export function SmokeCursor() {
   const fine = useFinePointerDesktop();

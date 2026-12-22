@@ -23,7 +23,7 @@ export const SMOKE = {
    *  splats build a solid core without ever turning a different colour. */
   density: 0.16,
   opacity: 2.2,
-  /** The smoke's colour: --cursor-color (#e5322d) as 0…1 RGB. */
+  /** The smoke's colour, #e5322d, as 0…1 RGB. */
   color: [229 / 255, 50 / 255, 45 / 255] as const,
   /** After this long without pointer movement the simulation is cleared and stops. */
   idleMs: 3000,
