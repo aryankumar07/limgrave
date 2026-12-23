@@ -7,6 +7,7 @@
   --fg-2: #707070;
   --fg-3: #a7a7a7;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-roll: cubic-bezier(0.45, 0, 0.15, 1);
   --header-h: 64px;
   --cursor-color: var(--fg);
   color-scheme: light;
@@ -159,7 +160,8 @@ img {
   pointer-events: none;
 }
 .site-header a,
-.site-header button {
+.site-header button,
+.site-header [data-roll] {
   pointer-events: auto;
 }
 
@@ -186,6 +188,83 @@ img {
 }
 .u-link[aria-current="page"] {
   pointer-events: none;
+}
+
+/* ── Dice-roll hover (components/motion/RollFaces) ──────── */
+/* Label and face are two sides of one die, 27 px tall, turning about its centre. */
+.roll-label,
+.roll-face {
+  --roll-h: 27px;
+  --roll: 0deg;
+  transform: perspective(400px) translateZ(calc(var(--roll-h) / -2)) rotateX(var(--roll))
+    translateZ(calc(var(--roll-h) / 2));
+  backface-visibility: hidden;
+  white-space: nowrap;
+}
+.roll-label {
+  transition: transform 450ms var(--ease-roll);
+}
+[data-rolled] > .roll-label {
+  --roll: 90deg;
+}
+.roll-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+.roll-face {
+  --roll: -90deg;
+  position: absolute;
+  height: var(--roll-h);
+  padding: 0 8px;
+  line-height: var(--roll-h);
+  border-radius: 4px;
+  background: var(--fg);
+  color: var(--bg);
+  transition:
+    transform 450ms var(--ease-roll),
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease);
+}
+.roll-face[data-rolled] {
+  --roll: 0deg;
+}
+/* The crosshair is the face's colour: swap it so it shows on the face. */
+html:has(.roll-face[data-rolled]) .cursor-root {
+  --cursor-color: var(--bg);
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  /* The whole face counts as the control, so its edge doesn't roll back under the cursor. */
+  [data-roll]::before {
+    content: "";
+    position: absolute;
+    inset: -6px -8px;
+  }
+  html[data-js] .u-link[data-roll]:not([aria-current="page"])::after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-label,
+  .roll-face {
+    transform: none;
+    transition: opacity 200ms linear;
+  }
+  [data-rolled] > .roll-label,
+  .roll-face:not([data-rolled]) {
+    opacity: 0;
+  }
+}
+::view-transition-group(roll-faces) {
+  animation: none;
+  z-index: 110;
+}
+::view-transition-old(roll-faces) {
+  display: none;
+}
+::view-transition-new(roll-faces) {
+  animation: none;
 }
 
 /* ── Preloader ──────────────────────────────────────────── */

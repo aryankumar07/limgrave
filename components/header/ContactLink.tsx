@@ -49,9 +49,10 @@ export function ContactLink({ email }: { email: string }) {
       style={{ fontFamily: cut ? cutFamily(cut) : undefined }}
       data-cursor="link"
       data-own-cuts
+      data-roll
       aria-live="polite"
     >
-      {label}
+      <span className="roll-label inline-block">{label}</span>
     </a>
   );
 }

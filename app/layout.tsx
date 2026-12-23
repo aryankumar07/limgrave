@@ -6,6 +6,7 @@ import { ThemeScript } from "@/components/ThemeScript";
 import { Header } from "@/components/header/Header";
 import { Preloader } from "@/components/Preloader";
 import { ClickCuts } from "@/components/motion/ClickCuts";
+import { RollFaces } from "@/components/motion/RollFaces";
 import { SiteCursor } from "@/components/cursor";
 import { site } from "@/content/site";
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <ClickCuts />
+        <RollFaces />
         <SiteCursor />
       </body>
     </html>

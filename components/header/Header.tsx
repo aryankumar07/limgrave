@@ -13,12 +13,16 @@ export function Header() {
     <header className="site-header" style={{ viewTransitionName: "site-header" }}>
       <div className="col-span-6 md:col-span-6">
         {home ? (
-          <span className="t-header">
-            Selected works <span className="tabular">[{getProjects().length}]</span>
+          <span className="t-header relative inline-block" data-roll>
+            <span className="roll-label inline-block">
+              Selected works <span className="tabular">[{getProjects().length}]</span>
+            </span>
           </span>
         ) : (
-          <Link href="/" className="u-link t-header inline-flex items-center gap-1.5" data-cursor="link">
-            <span aria-hidden>←</span> Back
+          <Link href="/" className="u-link t-header inline-block" data-cursor="link" data-roll>
+            <span className="roll-label inline-block">
+              <span aria-hidden>←</span> Back
+            </span>
           </Link>
         )}
       </div>

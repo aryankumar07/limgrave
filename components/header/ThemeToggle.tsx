@@ -27,9 +27,12 @@ export function ThemeToggle() {
       className="u-link t-header cursor-pointer"
       data-cursor="link"
       data-cuts-on-click
+      data-roll
       aria-label={theme ? `Switch to ${next} theme` : "Switch theme"}
     >
-      {theme === null ? "Theme" : theme === "dark" ? "Light" : "Dark"}
+      <span className="roll-label inline-block">
+        {theme === null ? "Theme" : theme === "dark" ? "Light" : "Dark"}
+      </span>
     </button>
   );
 }

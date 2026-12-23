@@ -9,11 +9,12 @@ export function NavLink({ href, children }: { href: string; children: ReactNode 
     <Link
       href={href}
       aria-current={current ? "page" : undefined}
-      className="u-link t-header"
+      className="u-link t-header inline-block"
       data-cursor="link"
+      data-roll
       tabIndex={current ? -1 : undefined}
     >
-      {children}
+      <span className="roll-label inline-block">{children}</span>
     </Link>
   );
 }

@@ -14,8 +14,9 @@ export function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View)
           onClick={() => onChange(v)}
           className="u-link t-label cursor-pointer"
           data-cursor="link"
+          data-roll
         >
-          {v}
+          <span className="roll-label inline-block">{v}</span>
         </button>
       ))}
     </div>
