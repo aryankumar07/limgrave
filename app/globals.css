@@ -502,6 +502,22 @@ html.is-home {
   .tile:focus-visible .tile-inner img {
     filter: grayscale(0);
   }
+  /* A faint dither comes in with the colour: a 4×4 Bayer matrix, one cell per px. */
+  .tile-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAAAAACMmsGiAAAAHUlEQVR42mPg6NBYwXDC40UGg8UOiRkMPypuRAAASJQIAbkTWfYAAAAASUVORK5CYII=")
+      0 0 / 4px 4px;
+    image-rendering: pixelated;
+    mix-blend-mode: overlay;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+  .tile:hover .tile-media::after,
+  .tile:focus-visible .tile-media::after {
+    opacity: 0.5;
+  }
 }
 .tile-caption {
   display: flex;
