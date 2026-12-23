@@ -407,6 +407,14 @@ html[data-js] .hero-letter {
   margin-top: 0.6em;
   color: var(--fg-2);
 }
+/* A taller target than the 15px line, without moving the layout. */
+.tagline-button {
+  padding: 12px;
+  margin: -12px;
+  font-style: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
 
 /* ── Name hover effects (components/name/effects) ───────── */
 /* Room for tails and swelling inside a mask, without moving the layout. */

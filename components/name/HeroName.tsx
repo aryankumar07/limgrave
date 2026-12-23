@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { cutFamily } from "@/lib/cuts";
 import { emWidths } from "@/lib/emWidths";
 import { gsap } from "@/lib/gsap";
@@ -10,7 +10,7 @@ import { EFFECTS, useFx } from "./effects";
 const INTRO = { step: 0.16, vari: 0.35, wave: 0.2, jitter: 0.3, fade: 0.45 };
 const FAILSAFE_MS = 5000;
 
-type Props = { text: string; tagline?: string; skipIntro?: boolean; className?: string };
+type Props = { text: string; tagline?: ReactNode; skipIntro?: boolean; className?: string };
 
 /**
  * Big Redaction name. Intro: letters appear one by one, stepping through the

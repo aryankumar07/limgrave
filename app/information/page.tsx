@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: `Information — ${site.name}`,
-  description: `${site.name}, ${site.tagline}, ${site.location}.`,
+  description: `${site.name}, ${site.role}, ${site.location}.`,
 };
 
 export default function Information() {

@@ -31,6 +31,9 @@ export type Project = {
 
 export type Site = {
   name: string;
+  /** Used in page titles and descriptions. */
+  role: string;
+  /** The line under the name on the home page; clicking it plays a sound. */
   tagline: string;
   email: string;
   location: string;

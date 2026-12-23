@@ -3,8 +3,9 @@ import { picsum } from "@/lib/img";
 import type { Site } from "./types";
 
 export const site: Site = {
-  name: "Your Name",
-  tagline: "Design & Creative Development",
+  name: "Aryan",
+  role: "Software developer",
+  tagline: "Software developer. Yes, you can click that.",
   email: "hello@example.com",
   location: "Your City",
   socials: [
@@ -14,7 +15,7 @@ export const site: Site = {
   ],
   bio: [
     [
-      "Your Name is an independent designer and creative developer based in Your City. For the past few years they have built websites, interactive experiences and digital products, first at ",
+      "Aryan is an independent designer and creative developer based in Your City. For the past few years they have built websites, interactive experiences and digital products, first at ",
       { text: "a studio", href: "https://example.com/" },
       ", now independently with brands and agencies.",
     ],
@@ -25,7 +26,7 @@ export const site: Site = {
     ],
   ],
   portrait: {
-    ...picsum("portrait-you", 900, 1200, "Portrait of Your Name"),
+    ...picsum("portrait-you", 900, 1200, "Portrait of Aryan"),
     caption: "Fig. 01",
   },
   practice: {

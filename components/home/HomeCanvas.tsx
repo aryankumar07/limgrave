@@ -7,6 +7,7 @@ import type { View } from "@/lib/canvas/layout";
 import { canvasStore } from "@/lib/canvas/store";
 import { tileSources } from "@/lib/canvas/tiles";
 import { isFinePointerDesktop, prefersReducedMotion } from "@/lib/media";
+import { TaglineButton } from "./TaglineButton";
 import { Tile } from "./Tile";
 import { useCanvasEngine } from "./useCanvasEngine";
 import { ViewSwitch } from "./ViewSwitch";
@@ -45,7 +46,7 @@ export function HomeCanvas({ projects, name, tagline }: Props) {
   return (
     <>
       <div ref={nameRef} className="home-name">
-        <HeroName text={name} tagline={tagline} skipIntro={canvasStore.hasVisited} />
+        <HeroName text={name} tagline={<TaglineButton text={tagline} />} skipIntro={canvasStore.hasVisited} />
       </div>
       <div ref={root} className="home-canvas">
         {sources.map((p, i) => (

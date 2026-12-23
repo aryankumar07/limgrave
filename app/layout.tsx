@@ -11,8 +11,8 @@ import { SiteCursor } from "@/components/cursor";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.tagline}`,
-  description: `Portfolio of ${site.name}: ${site.tagline.toLowerCase()}.`,
+  title: `${site.name} — ${site.role}`,
+  description: `Portfolio of ${site.name}, ${site.role.toLowerCase()}.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
