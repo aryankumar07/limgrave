@@ -5,6 +5,7 @@ import "./globals.css";
 import { ThemeScript } from "@/components/ThemeScript";
 import { Header } from "@/components/header/Header";
 import { Preloader } from "@/components/Preloader";
+import { ClickCuts } from "@/components/motion/ClickCuts";
 import { SiteCursor } from "@/components/cursor";
 import { site } from "@/content/site";
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Preloader greetings={site.greetings} />
         <Header />
         {children}
+        <ClickCuts />
         <SiteCursor />
       </body>
     </html>

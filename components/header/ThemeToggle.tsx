@@ -26,6 +26,7 @@ export function ThemeToggle() {
       onClick={toggle}
       className="u-link t-header cursor-pointer"
       data-cursor="link"
+      data-cuts-on-click
       aria-label={theme ? `Switch to ${next} theme` : "Switch theme"}
     >
       {theme === null ? "Theme" : theme === "dark" ? "Light" : "Dark"}

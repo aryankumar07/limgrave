@@ -1,9 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
-import { cutFamily, stepSequence } from "@/lib/cuts";
+import { SNAP_HOLD_MS, cutFamily, snapSchedule } from "@/lib/cuts";
 import { isFinePointerDesktop, prefersReducedMotion } from "@/lib/media";
 
-const STEP_MS = 60;
 const HOLD_MS = 1200;
 
 /** Desktop: copies the email and morphs its label through the Redaction cuts. Touch: mailto. */
@@ -30,17 +29,16 @@ export function ContactLink({ email }: { email: string }) {
       }, HOLD_MS);
       return;
     }
-    const up = stepSequence(0, 6);
-    const down = stepSequence(6, 0);
-    let t = 0;
-    up.forEach((c) => setTimeout(() => setCut(c), (t += STEP_MS)));
-    setTimeout(() => setLabel("Copied"), t);
-    down.forEach((c) => setTimeout(() => setCut(c), (t += STEP_MS)));
-    t += HOLD_MS;
-    up.forEach((c) => setTimeout(() => setCut(c), (t += STEP_MS)));
-    setTimeout(() => setLabel("Contact"), t);
-    down.forEach((c) => setTimeout(() => setCut(c), (t += STEP_MS)));
-    setTimeout(() => (busy.current = false), t);
+    // The label changes as the hold ends, so the new word is the one that heals.
+    const steps = snapSchedule();
+    const snapTo = (next: string, start: number) => {
+      steps.forEach(({ cut, at }) => setTimeout(() => setCut(cut), start + at));
+      setTimeout(() => setLabel(next), start + SNAP_HOLD_MS);
+      return start + steps[steps.length - 1].at;
+    };
+    const copied = snapTo("Copied", 0);
+    const done = snapTo("Contact", copied + HOLD_MS);
+    setTimeout(() => (busy.current = false), done);
   }
 
   return (
@@ -50,6 +48,7 @@ export function ContactLink({ email }: { email: string }) {
       className="u-link t-header inline-block min-w-[4.6em]"
       style={{ fontFamily: cut ? cutFamily(cut) : undefined }}
       data-cursor="link"
+      data-own-cuts
       aria-live="polite"
     >
       {label}
