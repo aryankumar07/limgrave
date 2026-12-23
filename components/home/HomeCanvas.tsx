@@ -1,10 +1,12 @@
 "use client";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { nextFx } from "@/components/name/effects";
 import { HeroName } from "@/components/name/HeroName";
 import type { Project } from "@/content/types";
 import type { View } from "@/lib/canvas/layout";
 import { canvasStore } from "@/lib/canvas/store";
 import { tileSources } from "@/lib/canvas/tiles";
+import { isFinePointerDesktop, prefersReducedMotion } from "@/lib/media";
 import { Tile } from "./Tile";
 import { useCanvasEngine } from "./useCanvasEngine";
 import { ViewSwitch } from "./ViewSwitch";
@@ -25,6 +27,19 @@ export function HomeCanvas({ projects, name, tagline }: Props) {
     const html = document.documentElement;
     html.classList.add("is-home");
     return () => html.classList.remove("is-home");
+  }, []);
+
+  // Cmd/Ctrl + L: next hover effect for the name. Takes over the browser's address-bar shortcut, so
+  // only where the effects run.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== "l") return;
+      if (!isFinePointerDesktop() || prefersReducedMotion()) return;
+      e.preventDefault();
+      if (!e.repeat) nextFx();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (

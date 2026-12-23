@@ -69,7 +69,7 @@ by `<ProjectTheme>` for client navigations. `components/InlineScript.tsx` is the
 inline script that runs only on server HTML.
 
 **Typography.** Redaction and its degraded cuts (10…100) are self-hosted via Fontsource
-(`lib/fonts.ts`). Effects step letters through cuts by index (`lib/cuts.ts`, `lib/degrade.ts`).
+(`lib/fonts.ts`). Effects step letters through cuts by index (`lib/cuts.ts`).
 Letter widths are locked in `em` (`lib/emWidths.ts`) before animating so nothing reflows.
 
 **Styling.** Theme tokens are CSS variables in `app/globals.css`, exposed to Tailwind through
