@@ -15,7 +15,6 @@ const LERP = 0.09; // per 60fps frame
 const WHEEL = 1.1;
 const WHEEL_TO_X = 1.25;
 const PARALLAX_PX = 6; // per depth plane
-const PARALLAX_INNER = 4; // % inside the media frame
 const MORPH_S = 0.9;
 const MORPH_STAGGER = 0.012;
 const TOUCH_INERTIA_S = 0.35;
@@ -42,7 +41,6 @@ export function useCanvasEngine(
     if (!root) return;
     const nameEl = nameRef.current;
     const tiles = Array.from(root.querySelectorAll<HTMLElement>(".tile"));
-    const inners = tiles.map((t) => t.querySelector<HTMLElement>(".tile-inner"));
     const medias = tiles.map((t) => t.querySelector<HTMLElement>(".tile-media"));
     const reduced = prefersReducedMotion();
     const fine = isFinePointerDesktop();
@@ -131,10 +129,6 @@ export function useCanvasEngine(
         if (morph) tiles[i].style.width = `${p.w}px`;
         const depth = parallax ? (layout.slots[i].plane + 1) * PARALLAX_PX : 0;
         tiles[i].style.transform = `translate3d(${p.x - par.x * depth}px, ${p.y - par.y * depth}px, 0)`;
-        const inner = inners[i];
-        if (parallax && inner) {
-          inner.style.transform = `translate3d(${-par.x * PARALLAX_INNER}%, ${-par.y * PARALLAX_INNER}%, 0) scale(1.1)`;
-        }
       }
     };
 

@@ -1,16 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/types";
+import { RoughText } from "./RoughText";
 
 /** One project on the home canvas. The engine positions it; CSS sizes the media by aspect ratio. */
 type Props = { project: Project; index: number; duplicate?: boolean };
 
 export function Tile({ project, index, duplicate = false }: Props) {
   const { cover } = project;
-  // The image is decorative here: the link is named by the title and tags below it.
+  const tags = project.tags.join(", ");
+  // The image is decorative and the caption is split into letters: the label names the link.
   return (
     <Link
       href={`/project/${project.slug}`}
+      aria-label={`${project.title} ${tags}`}
       className="tile"
       data-cursor="view"
       data-index={index}
@@ -31,8 +34,8 @@ export function Tile({ project, index, duplicate = false }: Props) {
         </span>
       </span>
       <span className="tile-caption">
-        <span className="tile-title">{project.title}</span>
-        <span className="t-label text-fg-2">{project.tags.join(", ")}</span>
+        <RoughText text={project.title} className="tile-title" />
+        <RoughText text={tags} className="t-label text-fg-2" />
       </span>
     </Link>
   );
