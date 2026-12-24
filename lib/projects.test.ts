@@ -6,10 +6,9 @@ import { site } from "@/content/site";
 describe("projects content", () => {
   const projects = getProjects();
 
-  it("has 12 projects with unique, url-safe slugs", () => {
-    expect(projects).toHaveLength(12);
+  it("lists the projects in homepage order with url-safe slugs", () => {
     const slugs = projects.map((p) => p.slug);
-    expect(new Set(slugs).size).toBe(12);
+    expect(slugs).toEqual(["revord", "drapes", "jsawn", "note-cli", "liurnia", "stormveil"]);
     for (const s of slugs) expect(s).toMatch(/^[a-z0-9-]+$/);
   });
 
@@ -19,7 +18,7 @@ describe("projects content", () => {
   });
 
   it("wraps next project from last to first", () => {
-    expect(getNextProject(projects[11].slug).slug).toBe(projects[0].slug);
+    expect(getNextProject(projects[projects.length - 1].slug).slug).toBe(projects[0].slug);
     expect(getNextProject(projects[0].slug).slug).toBe(projects[1].slug);
   });
 
@@ -61,12 +60,12 @@ describe("picsum", () => {
 describe("isKnownProjectPath", () => {
   it("accepts known project slugs, with or without a trailing slash", async () => {
     const { isKnownProjectPath } = await import("./projects");
-    expect(isKnownProjectPath("/project/project-one")).toBe(true);
-    expect(isKnownProjectPath("/project/project-one/")).toBe(true);
+    expect(isKnownProjectPath("/project/revord")).toBe(true);
+    expect(isKnownProjectPath("/project/revord/")).toBe(true);
   });
   it("rejects unknown slugs and deeper paths", async () => {
     const { isKnownProjectPath } = await import("./projects");
     expect(isKnownProjectPath("/project/nope")).toBe(false);
-    expect(isKnownProjectPath("/project/project-one/extra")).toBe(false);
+    expect(isKnownProjectPath("/project/revord/extra")).toBe(false);
   });
 });
