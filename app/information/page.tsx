@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FlowPage } from "@/components/info/FlowPage";
+import { GooglyFace } from "@/components/info/GooglyFace";
 import { SocialLinks } from "@/components/info/SocialLinks";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -17,6 +18,7 @@ export default function Information() {
       <div className="info-page">
         <FlowPage paragraphs={[...site.bio, [site.practice.statement]]} photo={site.cutout} />
         <SocialLinks links={site.socials} />
+        <GooglyFace />
       </div>
     </PageTransition>
   );

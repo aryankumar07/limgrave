@@ -1,0 +1,159 @@
+diff --git a/components/info/FlowPage.tsx b/components/info/FlowPage.tsx
+index 411ee07..f9ecc2d 100644
+--- a/components/info/FlowPage.tsx
++++ b/components/info/FlowPage.tsx
+@@ -17,7 +17,8 @@ import {
+ import { hyphenPoints } from "@/lib/info/hyphen";
+ import { onIntroDone } from "@/lib/intro";
+ import { isFinePointerDesktop, prefersReducedMotion } from "@/lib/media";
+-import { createDepthPhoto } from "./depthPhoto";
++import { createDepthPhoto } from "./unused-photo-travel/depthPhoto";
++import { startTravel } from "./unused-photo-travel/photoTravel";
+ 
+ const MARGIN = 24;
+ /** Space between the header's bottom edge and the first line. */
+@@ -97,20 +98,22 @@ type Props = { paragraphs: RichText[]; photo: Site["cutout"] };
+  * component only gives each one a position (left/top). The entry animation touches nothing but
+  * scale and opacity, so laying out again on resize never disturbs it. SocialLinks takes letters from
+  * the text: a `flow:change` event tells it about each new layout and the end of the entry
+- * (`data-entered`).
++ * (`data-entered`). The photo moves on to that section too.
+  */
+ export function FlowPage({ paragraphs, photo }: Props) {
+   const root = useRef<HTMLElement>(null);
++  const track = useRef<HTMLDivElement>(null);
+   const figure = useRef<HTMLElement>(null);
+   const image = useRef<HTMLImageElement>(null);
+   const canvas = useRef<HTMLCanvasElement>(null);
+ 
+   useEffect(() => {
+     const main = root.current;
++    const trackEl = track.current;
+     const fig = figure.current;
+     const img = image.current;
+     const glCanvas = canvas.current;
+-    if (!main || !fig || !img || !glCanvas) return;
++    if (!main || !trackEl || !fig || !img || !glCanvas) return;
+     const words = [...main.querySelectorAll<HTMLElement>(".flow-word")].map(readWord);
+     const cleanups: (() => void)[] = [];
+     let cancelled = false;
+@@ -156,12 +159,26 @@ export function FlowPage({ paragraphs, photo }: Props) {
+       cleanups.push(onIntroDone(() => cleanups.push(enter(fig, words, entered))));
+     };
+ 
++    let shade = 0;
++    let drawing: ReturnType<typeof animatePhoto> = null;
++    if (!prefersReducedMotion()) {
++      const stop = startTravel(main, trackEl, fig, (next) => {
++        shade = next;
++        drawing?.setShade(next);
++      });
++      cleanups.push(stop);
++    }
++
+     const startDepth = async () => {
+-      if (!isFinePointerDesktop() || prefersReducedMotion()) return;
++      if (prefersReducedMotion()) return;
+       const depth = new window.Image();
+       depth.src = photo.depth;
+       await Promise.all([depth.decode(), img.decode()]);
+-      if (!cancelled) cleanups.push(followPointer(fig, glCanvas, img, depth));
++      if (cancelled) return;
++      drawing = animatePhoto(fig, glCanvas, img, depth);
++      if (!drawing) return;
++      drawing.setShade(shade);
++      cleanups.push(drawing.stop);
+     };
+ 
+     const { fontFamily } = getComputedStyle(main);
+@@ -184,10 +201,12 @@ export function FlowPage({ paragraphs, photo }: Props) {
+ 
+   return (
+     <main ref={root} className="flow-page">
+-      <figure ref={figure} className="flow-photo">
+-        <Image ref={image} src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} unoptimized preload />
+-        <canvas ref={canvas} aria-hidden />
+-      </figure>
++      <div ref={track} className="flow-track">
++        <figure ref={figure} className="flow-photo">
++          <Image ref={image} src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} unoptimized preload />
++          <canvas ref={canvas} aria-hidden />
++        </figure>
++      </div>
+       {paragraphs.map((text, i) => (
+         <Paragraph key={i} text={text} />
+       ))}
+@@ -250,47 +269,61 @@ function enter(fig: HTMLElement, words: Word[], onComplete: () => void): () => v
+   return () => void tl.revert();
+ }
+ 
+-/** Shifts the photo with the pointer; draws only while it is catching up. */
+-function followPointer(
++/** Shifts the photo with the mouse and darkens its scenery; draws only when something changes. */
++function animatePhoto(
+   fig: HTMLElement,
+   canvas: HTMLCanvasElement,
+   color: HTMLImageElement,
+   depth: HTMLImageElement,
+-): () => void {
++): { setShade: (shade: number) => void; stop: () => void } | null {
+   const photo = createDepthPhoto(canvas, color, depth);
+-  if (!photo) return () => {};
++  if (!photo) return null;
+   const now = { x: 0, y: 0 };
+   const goal = { x: 0, y: 0 };
++  let shade = 0;
++  const draw = () => photo.draw(now.x, now.y, shade);
+ 
+   const tick = (_time: number, deltaMs: number) => {
+     const k = 1 - Math.exp(-deltaMs / 160);
+     now.x += (goal.x - now.x) * k;
+     now.y += (goal.y - now.y) * k;
+-    photo.draw(now.x, now.y);
++    draw();
+     if (Math.hypot(goal.x - now.x, goal.y - now.y) < 0.02) gsap.ticker.remove(tick);
+   };
+   const onMove = (e: PointerEvent) => {
++    if (!isFinePointerDesktop()) return;
+     // Like looking around the scene: near parts move against the pointer.
+     goal.x = -(e.clientX / window.innerWidth - 0.5) * 2 * MAX_SHIFT.x;
+     goal.y = -(e.clientY / window.innerHeight - 0.5) * 2 * MAX_SHIFT.y;
+     gsap.ticker.add(tick);
+   };
+   const stop = () => {
+     gsap.ticker.remove(tick);
+     window.removeEventListener("pointermove", onMove);
+     delete fig.dataset.depth;
+   };
+ 
+-  const resize = new ResizeObserver(() => photo.draw(now.x, now.y));
++  const resize = new ResizeObserver(draw);
+   resize.observe(canvas);
+-  photo.draw(0, 0);
++  // The shadow's colour depends on the theme.
++  const theme = new MutationObserver(draw);
++  theme.observe(document.documentElement, { attributeFilter: ["data-theme"] });
++  draw();
+   fig.dataset.depth = "";
+   window.addEventListener("pointermove", onMove, { passive: true });
+   canvas.addEventListener("webglcontextlost", stop);
+-  return () => {
+-    stop();
+-    resize.disconnect();
+-    canvas.removeEventListener("webglcontextlost", stop);
+-    photo.destroy();
++  return {
++    setShade(next) {
++      if (next === shade) return;
++      shade = next;
++      draw();
++    },
++    stop() {
++      stop();
++      resize.disconnect();
++      theme.disconnect();
++      canvas.removeEventListener("webglcontextlost", stop);
++      photo.destroy();
++    },
+   };
+ }

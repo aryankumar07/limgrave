@@ -5,6 +5,7 @@ import type { Site } from "@/content/types";
 import { gsap } from "@/lib/gsap";
 import { flight, flightSpan, pickLetters, type Place } from "@/lib/info/letters";
 import { prefersReducedMotion } from "@/lib/media";
+import { progressOf } from "./progress";
 
 /** Size of the list, relative to the description. */
 const SCALE = 2.5;
@@ -40,11 +41,7 @@ export function SocialLinks({ links }: { links: Site["socials"] }) {
     /** 0 while the entry animation holds the letters back, then 1. */
     const follow = { k: 0 };
 
-    /** How much of this section is on the screen. */
-    const progress = () => {
-      const { top, height } = nav.getBoundingClientRect();
-      return clamp((window.innerHeight - top) / height);
-    };
+    const progress = () => progressOf(nav);
 
     const draw = () => {
       const p = progress() * follow.k;
@@ -140,8 +137,9 @@ function measure(nav: HTMLElement, page: HTMLElement, els: HTMLElement[], size: 
 /** Without the flight: the description keeps its letters, and the list fades in once it is on screen. */
 function fadeIn(nav: HTMLElement, els: HTMLElement[]): () => void {
   const seen = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
+    (entries) => {
+      // Several can come at once while the page is busy.
+      if (!entries.some((entry) => entry.isIntersecting)) return;
       seen.disconnect();
       nav.setAttribute("data-formed", "");
       gsap.to(els, { opacity: 1, duration: 0.6 });

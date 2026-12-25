@@ -1,0 +1,33 @@
+/* Unused, see README.md in this folder. */
+:root {
+  /* The mountains once they are a shadow. */
+  --photo-shadow: #d6d6d6;
+}
+[data-theme="dark"] {
+  --photo-shadow: #333333;
+}
+/* The photo leaves the first section; .info-page still clips what sticks out sideways. */
+.flow-page {
+  overflow: visible;
+}
+/* A box of its own only while the photo travels to the next section (photoTravel). */
+.flow-track {
+  display: contents;
+}
+.flow-photo canvas {
+  color: var(--photo-shadow);
+}
+/* Over the text, under the flying letters. */
+.flow-track[data-travel] {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+}
+.flow-page[data-laid] .flow-track[data-travel] .flow-photo {
+  position: sticky;
+}
+.social-links {
+  z-index: 2;
+}

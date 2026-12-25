@@ -1076,6 +1076,7 @@ html[data-js] .flow-word {
 
 /* The second screen: social links whose letters fly in from the text above (SocialLinks). */
 .info-page {
+  position: relative;
   overflow-x: clip;
 }
 .social-links {
@@ -1103,8 +1104,41 @@ html[data-js] .social-links:not([data-formed]) {
 ::highlight(flown-letters) {
   color: transparent;
 }
+/* The left half of the second screen. */
+.googly-face {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 50%;
+  height: 100svh;
+  pointer-events: none;
+}
+.googly-face svg {
+  width: 66%;
+  max-height: 64svh;
+  overflow: visible;
+}
+.googly-face path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.googly-face .googly-sweat {
+  stroke-width: 5;
+}
+.googly-face circle,
+.googly-face .googly-mouth {
+  fill: currentColor;
+}
 @media (max-width: 767px) {
   .social-links {
     padding-left: 24px;
+  }
+  .googly-face {
+    display: none;
   }
 }
