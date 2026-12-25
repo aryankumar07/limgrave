@@ -186,9 +186,6 @@ img {
   transform: scaleX(1);
   transform-origin: left;
 }
-.u-link[aria-current="page"] {
-  pointer-events: none;
-}
 
 /* ── Dice-roll hover (components/motion/RollFaces) ──────── */
 /* Label and face are two sides of one die, 27 px tall, turning about its centre. */
@@ -774,6 +771,376 @@ html[data-js] .split-inner {
 }
 .next-link:hover .next-media img {
   transform: scale(1.06);
+}
+
+/* ── Work page (/work/[slug]) ───────────────────────────── */
+/* One screen longer than the images need: the text stays put while .work-next slides over it. */
+.work-intro {
+  position: relative;
+  height: calc(var(--travel) + 100svh);
+}
+.work-next {
+  position: relative;
+  z-index: 2;
+  margin-top: -100svh;
+}
+.work-tiles {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  border-bottom: 1px solid var(--fg-3);
+  /* Lifts off the footer like a card (--lift, see NextFooter). Clip, not hidden: that would unpin the text. */
+  overflow: clip;
+  border-radius: 0 0 calc(var(--lift, 0) * 32px) calc(var(--lift, 0) * 32px);
+  box-shadow: 0 20px 60px rgb(0 0 0 / calc(var(--lift, 0) * 0.45));
+  transform: scale(calc(1 - var(--lift, 0) * 0.02));
+  transform-origin: 50% 100%;
+}
+/* Taller than the screen: the image scrolls by while the text stays pinned. */
+.work-tile {
+  --m: 16px; /* margin on the image's top and outer side */
+  --mx: 76px; /* inner side, room for the X number */
+  --my: 44px; /* below, room for the Y number */
+  display: flex;
+  flex-direction: column;
+  height: 150svh;
+  border-top: 1px solid var(--fg-3);
+}
+.work-tile-image {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+/* The image at full size. --s (0 to 1, set by GrowImage) is how far it has grown. */
+.work-tile-frame {
+  position: absolute;
+  inset: var(--m) var(--mx) var(--my) var(--m);
+}
+[data-image="right"] .work-tile-frame {
+  inset: var(--m) var(--m) var(--my) var(--mx);
+}
+.work-tile-photo {
+  position: absolute;
+  inset: 0;
+  transform: scale(var(--s, 1));
+  transform-origin: 0 0;
+}
+[data-image="right"] .work-tile-photo {
+  transform-origin: 100% 0;
+}
+.work-tile-photo img {
+  object-fit: cover;
+}
+/* Frame-sized, so moving it by --s of its own size puts its corner on the image's moving corner. */
+.work-tile-corner {
+  position: absolute;
+  inset: 0;
+  transform: translate(calc(var(--s, 1) * 100%), calc(var(--s, 1) * 100%));
+  font-size: 13px;
+  line-height: 1;
+  color: var(--fg-2);
+}
+[data-image="right"] .work-tile-corner {
+  transform: translate(calc(var(--s, 1) * -100%), calc(var(--s, 1) * 100%));
+}
+/* Guide lines along the image's edges, cut off by the cell: the frame's stay, the corner's move. */
+.work-tile-frame::before,
+.work-tile-frame::after,
+.work-tile-corner::before,
+.work-tile-corner::after {
+  content: "";
+  position: absolute;
+  background: var(--fg-3);
+}
+.work-tile-frame::before,
+.work-tile-corner::before {
+  inset: -150svh auto -150svh 0;
+  width: 1px;
+}
+[data-image="right"] :is(.work-tile-frame, .work-tile-corner)::before {
+  inset: -150svh 0 -150svh auto;
+}
+.work-tile-frame::after,
+.work-tile-corner::after {
+  inset: 0 -100vw auto;
+  height: 1px;
+}
+.work-tile-x,
+.work-tile-y {
+  position: absolute;
+  white-space: nowrap;
+}
+.work-tile-x {
+  bottom: calc(100% + 12px);
+  left: 12px;
+}
+.work-tile-y {
+  z-index: 1; /* keeps its square above the guide lines */
+  top: 12px;
+  right: calc(100% + 12px);
+}
+[data-image="right"] .work-tile-x {
+  left: auto;
+  right: 12px;
+}
+[data-image="right"] .work-tile-y {
+  right: auto;
+  left: calc(100% + 12px);
+}
+/* The small square on the moving corner. */
+.work-tile-y::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 6px;
+  height: 6px;
+  background: var(--fg);
+}
+[data-image="right"] .work-tile-y::before {
+  right: auto;
+  left: -15px;
+}
+.work-tile-text {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  gap: clamp(12px, 1.6vw, 24px);
+  padding: 24px;
+  background: var(--bg);
+  border-top: 1px solid var(--fg-3);
+}
+.work-tile-title {
+  font-size: clamp(34px, 4.5vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.work-tile-body {
+  font-size: clamp(20px, 2vw, 32px);
+  line-height: 1.3;
+}
+@media (min-width: 768px) {
+  .work-tile {
+    --m: 20px;
+    --mx: 90px;
+    --my: 90px;
+    display: grid;
+    grid-template: 1fr / 1fr 1fr;
+  }
+  .work-tile-image {
+    border-right: 1px solid var(--fg-3);
+  }
+  [data-image="right"] .work-tile-image {
+    order: 1;
+    border-right: 0;
+    border-left: 1px solid var(--fg-3);
+  }
+  /* Only as tall as its text, so it stays pinned until the tile's bottom edge pushes it out. */
+  .work-tile-text {
+    top: 30svh;
+    bottom: auto;
+    align-self: start;
+    padding: 24px clamp(24px, 6vw, 120px);
+    border-top: 0;
+  }
+}
+/* Waits at the bottom of the screen, under .work-tiles, which uncovers it like a curtain. */
+.next-footer {
+  position: sticky;
+  bottom: 0;
+  height: 50svh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+}
+/* Comes forward as the card above lifts: from smaller and darker to full size. The shade covers
+   everything behind the card, so the strips beside it match the footer. */
+.next-inner {
+  position: absolute;
+  inset: 0;
+  transform: scale(calc(0.9 + var(--lift, 1) * 0.1));
+  transform-origin: 50% 100%;
+}
+.work-next::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc((1 - var(--lift, 1)) * 0.4);
+  pointer-events: none;
+}
+.next-image {
+  position: absolute;
+  top: 24px;
+  bottom: calc(min(15vw, 20svh) * 0.74 + 24px);
+  left: 50%;
+  aspect-ratio: 4 / 3;
+  max-width: calc(100vw - 48px);
+  overflow: hidden;
+  transform: translateX(-50%);
+}
+.next-image img {
+  object-fit: cover;
+}
+.next-image canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.next-name-link {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  font-size: min(15vw, 20svh);
+  transform: translateX(-50%);
+}
+/* As tall as its capitals, so the letters stand on the bottom edge of the screen. Tails are cut off. */
+.next-name {
+  position: relative;
+  display: block;
+  height: 0.74em;
+  padding-right: 1em;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.next-name-size {
+  visibility: hidden;
+}
+.next-name-layer {
+  position: absolute;
+  inset: 0;
+  transition: clip-path 0.8s var(--ease-roll);
+}
+.next-name svg {
+  position: absolute;
+  overflow: visible;
+}
+.next-name-text {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* 1px too low on purpose: no hairline of background under the letters when sizes are not whole px. */
+.next-name text {
+  transform: translateY(calc(0.74em + 1px));
+}
+/* The box is centred on the capitals, with the tail in its middle. Shifting it by half of what the
+   head adds on one side centres the whole arrow, both with the head up and with it down. */
+.next-arrow {
+  right: 0;
+  bottom: 0.025em;
+  width: 0.84em;
+  height: 0.65em;
+  transform: translateY(calc((1 - 2 * var(--out, 0)) * 0.137em));
+  transition: transform 0.8s var(--ease-roll);
+}
+.next-arrow-head {
+  transform: rotate(calc(var(--out, 0) * 90deg));
+  transition: transform 0.8s var(--ease-roll);
+}
+/* Both copies are cut at the same edge. --out moves it from left of the name (0) to right of it (1). */
+.next-name-solid {
+  fill: var(--fg);
+  clip-path: inset(-20% -5% -20% calc(var(--out, 0) * 110% - 5%));
+}
+.next-name-outline {
+  fill: var(--bg);
+  stroke-dasharray: max(4px, 0.034em) max(2px, 0.014em);
+  clip-path: inset(-20% calc((1 - var(--out, 0)) * 110% - 5%) -20% -5%);
+}
+.next-name-outline text {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: max(1.25px, 0.012em);
+}
+/* Twice as wide as the letters' line, because the fill covers its inner half. */
+.next-name-outline .next-arrow-line path {
+  stroke: var(--fg);
+  stroke-width: max(2.5px, 0.024em);
+  vector-effect: non-scaling-stroke;
+}
+@media (hover: hover) {
+  .next-name-link:hover {
+    --out: 1;
+  }
+}
+.next-name-link:focus-visible {
+  --out: 1;
+}
+/* No hover: the name starts as an outline, and its colour slides in once it is uncovered. */
+@media (hover: none) {
+  html[data-js] .next-footer:not([data-shown]) {
+    --out: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .next-name-layer,
+  .next-arrow,
+  .next-arrow-head {
+    transition: none;
+  }
+}
+.work-stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  padding: 0 24px;
+}
+.work-text {
+  display: grid;
+  gap: clamp(16px, 2vw, 32px);
+}
+.work-text .t-lede {
+  line-height: 1.3;
+}
+.work-title {
+  font-size: clamp(56px, 10vw, 180px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.slab-line {
+  position: relative;
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+}
+.slab {
+  position: absolute;
+  inset: 0 -14px;
+  background: var(--accent);
+  transform: scaleX(0);
+}
+/* Tall enough to cover the tails of letters like p, which hang below the title's line box. */
+.work-title .slab,
+.work-tile-title .slab {
+  bottom: -0.12em;
+}
+html[data-js] .slab-text {
+  opacity: 0;
+}
+.side-images {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--travel);
+}
+.side-image {
+  position: absolute;
+  width: min(var(--w) * 1.8vw, var(--max-w));
+}
+.side-image img {
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  .side-image {
+    width: min(var(--w) * 1vw, var(--max-w));
+  }
 }
 
 /* ── Information ────────────────────────────────────────── */

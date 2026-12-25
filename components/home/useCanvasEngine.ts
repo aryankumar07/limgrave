@@ -186,6 +186,8 @@ export function useCanvasEngine(
     // fast repeated Tabs don't drift). Focus also makes the browser scroll this
     // overflow:hidden box to reveal the tile; pin that scroll at 0.
     const onFocus = (e: FocusEvent) => {
+      // Pressing the mouse focuses too: gliding then would move the tile away before the click lands.
+      if (!(e.target as HTMLElement).matches(":focus-visible")) return;
       const i = tiles.indexOf((e.target as HTMLElement).closest(".tile") as HTMLElement);
       if (i < 0 || morph) return;
       const next = centreOffset(layout.slots[i], layout, target, vp);

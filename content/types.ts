@@ -23,8 +23,14 @@ export type Project = {
   stack?: string;
   link?: string;
   theme: { bg: string; fg: string };
+  /** Colours of /work/<slug>; accent is the slab that reveals the text. */
+  workTheme: { bg: string; fg: string; accent: string };
   cover: Img;
   hero: Img;
+  /** The six small images that rise beside the title on /work/<slug>. */
+  sides: Img[];
+  /** One tile each on /work/<slug>. Keep titles short; bodies read best at 12-20 words. */
+  details: { title: string; body: string; image: Img }[];
   awards?: string[];
   blocks: Block[];
 };

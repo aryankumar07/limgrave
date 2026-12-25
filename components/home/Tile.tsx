@@ -12,7 +12,7 @@ export function Tile({ project, index, duplicate = false }: Props) {
   // The image is decorative and the caption is split into letters: the label names the link.
   return (
     <Link
-      href={`/project/${project.slug}`}
+      href={`/work/${project.slug}`}
       aria-label={`${project.title} ${tags}`}
       className="tile"
       data-cursor="view"

@@ -26,6 +26,10 @@ describe("projects content", () => {
     for (const p of projects) {
       expect(p.theme.bg).toMatch(/^#[0-9a-f]{6}$/i);
       expect(p.theme.fg).toMatch(/^#[0-9a-f]{6}$/i);
+      for (const c of Object.values(p.workTheme)) expect(c).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(p.sides).toHaveLength(6);
+      expect(p.details.length).toBeGreaterThanOrEqual(1);
+      expect(new Set(p.details.map((d) => d.image.src)).size).toBe(p.details.length);
       expect(p.blocks.length).toBeGreaterThanOrEqual(3);
       for (const b of p.blocks) {
         if (b.type === "gallery") {
@@ -62,10 +66,12 @@ describe("isKnownProjectPath", () => {
     const { isKnownProjectPath } = await import("./projects");
     expect(isKnownProjectPath("/project/revord")).toBe(true);
     expect(isKnownProjectPath("/project/revord/")).toBe(true);
+    expect(isKnownProjectPath("/work/revord")).toBe(true);
   });
   it("rejects unknown slugs and deeper paths", async () => {
     const { isKnownProjectPath } = await import("./projects");
     expect(isKnownProjectPath("/project/nope")).toBe(false);
+    expect(isKnownProjectPath("/work/nope")).toBe(false);
     expect(isKnownProjectPath("/project/revord/extra")).toBe(false);
   });
 });

@@ -21,6 +21,8 @@ export function RollFaces() {
 
     /** Copies the label's text, cut and position: clicks change all three while it is rolled. */
     const sync = (control: HTMLElement, el: HTMLElement) => {
+      // A page change can remove the control mid-click; it then measures 0, so the face stays put.
+      if (!control.isConnected) return;
       const label = control.querySelector<HTMLElement>(".roll-label");
       if (!label) return;
       el.replaceChildren(...label.cloneNode(true).childNodes);
