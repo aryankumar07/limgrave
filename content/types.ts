@@ -1,7 +1,7 @@
 export type Img = { src: string; w: number; h: number; alt: string };
 
-/** A paragraph: plain strings and inline links. */
-export type RichText = (string | { text: string; href: string })[];
+/** A paragraph: plain strings, inline links, and key words (no href), which are set in a rough cut. */
+export type RichText = (string | { text: string; href?: string })[];
 
 export type Project = {
   slug: string;

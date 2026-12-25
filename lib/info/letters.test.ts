@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { tokenize } from "./flow";
 import { flight, flightSpan, pickLetters } from "./letters";
 
-const words = [...site.bio, [site.practice.statement]].flatMap((p) => tokenize(p).map((t) => t.text));
+const words = site.bio.flatMap((p) => tokenize(p).map((t) => t.text));
 const labels = site.socials.map((s) => s.label);
 const letters = labels.join("");
 

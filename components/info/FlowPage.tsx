@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { RichText, Site } from "@/content/types";
 import { gsap } from "@/lib/gsap";
@@ -164,12 +165,12 @@ export function FlowPage({ paragraphs, photo }: Props) {
       if (!cancelled) cleanups.push(followPointer(fig, glCanvas, img, depth));
     };
 
-    const { fontFamily } = getComputedStyle(main);
-    Promise.allSettled([
-      document.fonts.load(`400 100px ${fontFamily}`),
-      document.fonts.load(`italic 400 100px ${fontFamily}`),
-      img.decode(),
-    ]).then(() => {
+    // Every font in the text (regular, links, key words), since the layout measures them all.
+    const fonts = [main, ...main.querySelectorAll("a, em")].map((el) => {
+      const { fontStyle, fontFamily } = getComputedStyle(el);
+      return `${fontStyle} 400 100px ${fontFamily}`;
+    });
+    Promise.allSettled([...[...new Set(fonts)].map((font) => document.fonts.load(font)), img.decode()]).then(() => {
       if (!cancelled) start();
     });
     // Without the depth map the plain photo stays.
@@ -209,8 +210,18 @@ function Paragraph({ text }: { text: RichText }) {
             </span>
           ) : null,
         );
-        return typeof item === "string" ? (
-          words
+        if (typeof item === "string") return words;
+        if (!item.href) {
+          return (
+            <em key={part} className="key-word">
+              {words}
+            </em>
+          );
+        }
+        return item.href.startsWith("/") ? (
+          <Link key={part} href={item.href} className="inline-link" data-cursor="link">
+            {words}
+          </Link>
         ) : (
           <a key={part} href={item.href} target="_blank" rel="noreferrer" className="inline-link" data-cursor="link">
             {words}

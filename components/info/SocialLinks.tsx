@@ -87,9 +87,11 @@ export function SocialLinks({ links }: { links: Site["socials"] }) {
 
   return (
     <nav ref={root} className="social-links" aria-label="Social links">
+      <p className="social-title">Follow me at</p>
       {links.map(({ label, href }) => (
         <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} data-cursor="link">
-          <RoughText text={label} />
+          {/* The description has no brackets to take, so these only fade in. */}
+          <RoughText text={`{ ${label} }`} />
         </a>
       ))}
     </nav>
@@ -112,7 +114,7 @@ function measure(nav: HTMLElement, page: HTMLElement, els: HTMLElement[], size: 
   const top = nav.getBoundingClientRect().top - screen;
   const headerH = parseFloat(getComputedStyle(nav).getPropertyValue("--header-h"));
   const texts = [...page.querySelectorAll<HTMLElement>(".flow-word")]
-    .filter((word) => !word.closest("a") && !word.querySelector(".flow-tail"))
+    .filter((word) => !word.closest("a, em") && !word.querySelector(".flow-tail"))
     .filter((word) => word.getBoundingClientRect().top >= top + headerH)
     .map((word) => word.firstElementChild!.firstChild as Text);
   const picks = pickLetters(

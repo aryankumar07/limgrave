@@ -1,4 +1,4 @@
-// REPLACE: everything in this file is placeholder content — swap in your own details.
+// REPLACE: apart from socials and bio, this file is placeholder content — swap in your own details.
 import { picsum } from "@/lib/img";
 import type { Site } from "./types";
 
@@ -10,30 +10,52 @@ export const site: Site = {
   location: "Your City",
   socials: [
     // Lowercase: on /information these letters fly in from the bio, which has few capitals.
-    { label: "twitter", href: "https://x.com/" },
-    { label: "github", href: "https://github.com/" },
-    { label: "linkedin", href: "https://www.linkedin.com/" },
+    { label: "twitter", href: "https://x.com/Monkey_d_aryan" },
+    { label: "github", href: "https://github.com/aryankumar07" },
+    { label: "linkedin", href: "https://www.linkedin.com/in/aryan-kumar-45b2a0236" },
   ],
   bio: [
     [
-      "Aryan is an independent designer and creative developer based in Your City. For the past few years they have built websites, interactive experiences and digital products, first at ",
-      { text: "a studio", href: "https://example.com/" },
-      ", now independently with brands and agencies.",
+      "Hi, I'm ",
+      { text: "Aryan" },
+      ". I'm a software engineer in Bengaluru, India, and I build things across the whole stack. By day I'm at ",
+      { text: "UIDAI" },
+      ", the organisation behind Aadhaar, working with Flutter, React and Java. Before that I was at ",
+      { text: "YogLabs AI" },
+      ", making GIS software nicer to use and teaching it to draw cloud-based raster data with a Zarr layer, React and some GLSL shaders.",
     ],
     [
-      "Their work sits between design and code: art direction, interface design, motion and front-end development, carried from the first sketch to production. Some of it has been recognised by ",
-      { text: "the industry", href: "https://example.com/" },
+      "After hours I make my own things, start to finish. The big one right now is ",
+      { text: "Revord", href: "/work/revord" },
+      ", a cross-platform desktop app that records, captures and annotates your screen, and does the zooming for you. Then there's ",
+      { text: "Drapes", href: "/work/drapes" },
+      ", a library of animated canvas and WebGL backgrounds with ",
+      { text: "zero dependencies" },
+      ". I make both with Dharmesh Kumar.",
+    ],
+    [
+      "Some of my tools never leave the terminal. ",
+      { text: "Jsawn", href: "/work/jsawn" },
+      " is written in Go and turns a giant JSON file into a tree you can fold, search and move through with Vim-style keys. Ask nicely and it writes your Go, TypeScript or Zod schemas too. It was only meant to be a simple formatter. It ",
+      { text: "got out of hand" },
       ".",
     ],
-    // REPLACE: filler, so the Information page has about the length it is designed for (250–300 words).
     [
-      "Most projects begin with a conversation and a handful of rough drawings. From there the work moves quickly into the browser, because a page only shows what it wants to be once it can be scrolled, clicked and resized. Small prototypes answer the difficult questions early: how a transition should feel, how much a headline can carry, and which details are worth keeping when everything else is taken away.",
+      "My toolbox: React, Next.js, TypeScript and Flutter up front, Java, Node.js, Express and Bun at the back, PostgreSQL and MongoDB for data, and Prisma and Drizzle in between. But what I really care about is the stuff you ",
+      { text: "feel but never see" },
+      ": small bundles, smooth frames, few dependencies, and shortcuts that do what your hands expect.",
     ],
     [
-      "They care about the parts of a website that are easy to overlook. The way letters settle into place, the pause before an image appears, the sound a button does not make. Good software should feel calm and quick, work on an old phone, and still leave room for a surprise now and then.",
+      "I started with Swift, got sidetracked by game development, and studied Electronics and Communication Engineering at IIIT Kota. One habit stuck: pick up a language or tool I don't know, and make something useful with it. Or at least something ",
+      { text: "fun" },
+      ".",
     ],
     [
-      "Away from the screen they are usually outside, walking uphill with a heavy backpack and a camera, looking for the next ridge. Mountains are a useful reminder that the slow route is often the interesting one, and that a long climb is only a great many small steps in the same direction.",
+      "When I'm not at the editor I'm probably playing ",
+      { text: "Elden Ring" },
+      ", reading, travelling, or working through a very long list of films and series. That might explain the name of this site. And the ",
+      { text: "easter eggs" },
+      ". No, I won't tell you where they are.",
     ],
   ],
   portrait: {
