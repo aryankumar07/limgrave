@@ -3,7 +3,6 @@ import { exploreLayout, gridLayout, listLayout, CAPTION_H, PARALLAX_MARGIN, wrap
 import { shouldBlockClick, tileSources } from "./canvas/tiles";
 import { cancelGateOverlayTimer, introForced, preloaderGateScript } from "./intro";
 import { emWidths } from "./emWidths";
-import { linkLabel } from "./linkLabel";
 
 describe("shouldBlockClick (I1: keyboard after drag)", () => {
   it("never blocks keyboard-activated clicks (detail 0)", () => expect(shouldBlockClick(50, 0)).toBe(false));
@@ -128,10 +127,4 @@ describe("emWidths (I4: letter widths survive font-size changes)", () => {
   it("converts px widths to em at the given font size", () => {
     expect(emWidths([50, 25.5], 100)).toEqual(["0.5000em", "0.2550em"]);
   });
-});
-
-describe("linkLabel (I5: owner links without a scheme)", () => {
-  it("shows the bare host for full URLs", () => expect(linkLabel("https://www.example.com/x")).toBe("example.com"));
-  it("accepts a link without a scheme", () => expect(linkLabel("example.com/work")).toBe("example.com"));
-  it("falls back to the raw text when unparseable", () => expect(linkLabel("not a url")).toBe("not a url"));
 });

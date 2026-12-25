@@ -3,13 +3,6 @@ export type Img = { src: string; w: number; h: number; alt: string };
 /** A paragraph: plain strings and inline links. */
 export type RichText = (string | { text: string; href: string })[];
 
-export type Block =
-  | { type: "text"; heading?: string; body: string }
-  | { type: "image"; image: Img; size: "full" | "inset"; caption?: string }
-  | { type: "text-image"; body: string; image: Img; side: "left" | "right" }
-  | { type: "image-pair"; images: [Img, Img] }
-  | { type: "gallery"; images: Img[] };
-
 export type Project = {
   slug: string;
   title: string;
@@ -22,17 +15,16 @@ export type Project = {
   role?: string;
   stack?: string;
   link?: string;
-  theme: { bg: string; fg: string };
+  /** Two paragraphs: what it is, then how it works. */
+  body: [string, string];
   /** Colours of /work/<slug>; accent is the slab that reveals the text. */
   workTheme: { bg: string; fg: string; accent: string };
   cover: Img;
-  hero: Img;
   /** The six small images that rise beside the title on /work/<slug>. */
   sides: Img[];
   /** One tile each on /work/<slug>. Keep titles short; bodies read best at 12-20 words. */
   details: { title: string; body: string; image: Img }[];
   awards?: string[];
-  blocks: Block[];
 };
 
 export type Site = {
@@ -46,6 +38,8 @@ export type Site = {
   socials: { label: string; href: string }[];
   bio: RichText[];
   portrait: Img & { caption: string };
+  /** The cutout on /information and its depth map (light = near), same size. */
+  cutout: Img & { depth: string };
   practice: { items: string[]; statement: string };
   clients: string[];
   recognitions: { count?: string; label: string }[];

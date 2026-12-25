@@ -32,9 +32,9 @@ transitions use React `<ViewTransition>`, not a `TransitionLink`).
 
 All content lives in `content/site.ts` (identity, Information page) and `content/projects.ts`
 (ordered projects; order = homepage order), typed by `content/types.ts`. Both are placeholders
-marked `REPLACE`. Changing content must not require component changes: optional project fields
-(`with`, `client`, `role`, `stack`, `link`, `awards`) render only when present. Images come from
-picsum through `lib/img.ts` (`remotePatterns` in `next.config.ts` allows them).
+marked `REPLACE`. Changing content must not require component changes. No page currently shows the
+project fields `summary`, `year`, `with`, `client`, `role`, `stack`, `link`, `awards` and `body`.
+Images come from picsum through `lib/img.ts` (`remotePatterns` in `next.config.ts` allows them).
 
 ## Architecture worth knowing before editing
 
@@ -60,8 +60,8 @@ tile's `transform` directly (no React state per frame). Layout maths is pure and
 `period`, and `wrapRange` makes the field endless. `lib/canvas/tiles.ts` repeats projects so explore
 always has whole rows of 4 (≥ 12 tiles; duplicates are hidden from assistive tech).
 
-**Project pages.** `app/project/[slug]/page.tsx` keeps a static shell and puts everything
-URL-dependent in `ProjectContent` inside `<Suspense>`. Unknown slugs are rejected in `proxy.ts`
+**Work pages.** `app/work/[slug]/page.tsx` keeps a static shell and puts everything
+URL-dependent in `WorkContent` inside `<Suspense>`. Unknown slugs are rejected in `proxy.ts`
 (Next 16's renamed middleware) by rewriting to a non-route, because a `notFound()` streamed under
 Cache Components still returns HTTP 200. Project colours are applied as CSS variables (`--bg`,
 `--fg`, `--fg-2`, `--fg-3`, see `lib/projectTheme.ts`) both by an inline script for hard loads and

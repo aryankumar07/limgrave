@@ -93,12 +93,6 @@ img {
   letter-spacing: -0.02em;
 }
 
-.t-h1 {
-  font-size: clamp(44px, 7vw, 120px);
-  line-height: 0.95;
-  letter-spacing: -0.015em;
-}
-
 .t-lede {
   font-size: clamp(22px, 2.4vw, 34px);
   line-height: 1.15;
@@ -582,197 +576,6 @@ html:not([data-js]) .view-switch {
   display: none;
 }
 
-/* ── Shared reveal start states (JS only) ───────────────── */
-html[data-js] [data-reveal="text"] {
-  opacity: 0;
-  transform: translateY(40px);
-}
-html[data-js] [data-reveal="image"] {
-  clip-path: inset(100% 0% 0% 0%);
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-js] [data-reveal="text"] {
-    transform: none;
-  }
-  html[data-js] [data-reveal="image"] {
-    clip-path: none;
-    opacity: 0;
-  }
-}
-.pic {
-  overflow: hidden;
-}
-.pic img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.body-lg {
-  font-size: clamp(17px, 1.35vw, 21px);
-  line-height: 1.4;
-  max-width: 38em;
-}
-
-/* ── Split title ────────────────────────────────────────── */
-.split-word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-.split-inner {
-  display: inline-block;
-}
-html[data-js] .split-inner {
-  transform: translateY(105%);
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-js] .split-inner {
-    transform: none;
-  }
-}
-
-/* ── Project page ───────────────────────────────────────── */
-.project {
-  padding: 140px 24px 0;
-}
-.project-intro {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 40px 24px;
-  margin-bottom: 72px;
-}
-.project-title {
-  grid-column: 1 / -1;
-}
-.project-meta {
-  grid-column: 1 / -1;
-}
-@media (min-width: 900px) {
-  .project-meta {
-    grid-column: 7 / -1;
-  }
-}
-.meta {
-  display: grid;
-  border-top: 1px solid var(--fg-3);
-}
-.meta-row {
-  display: grid;
-  grid-template-columns: 7.5em 1fr;
-  gap: 16px;
-  align-items: baseline;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--fg-3);
-}
-.project-hero {
-  margin: 0 -24px;
-}
-.project-lede {
-  max-width: 900px;
-  margin: 96px auto;
-  padding: 0 0 0 0;
-}
-@media (min-width: 900px) {
-  .project-lede {
-    margin-left: 25%;
-  }
-}
-.awards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  margin-top: 32px;
-}
-.awards li::before {
-  content: "✶ ";
-}
-.blocks {
-  display: grid;
-  gap: clamp(64px, 10vw, 160px);
-  padding-bottom: 160px;
-}
-.block-text {
-  margin-left: 0;
-}
-@media (min-width: 900px) {
-  .block-text {
-    margin-left: 25%;
-  }
-  .block-inset {
-    width: 66%;
-    margin: 0 auto;
-  }
-}
-.block-full {
-  margin: 0 -24px;
-}
-.block-text-image,
-.block-pair {
-  display: grid;
-  gap: 24px;
-}
-@media (min-width: 900px) {
-  .block-text-image {
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: end;
-  }
-  .block-text-image.is-left .tti-image {
-    order: -1;
-  }
-  .block-pair {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.block-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-@media (min-width: 900px) {
-  .block-gallery {
-    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
-    gap: 24px;
-  }
-}
-.scroll-percent {
-  position: fixed;
-  left: 24px;
-  bottom: 22px;
-  z-index: 40;
-  color: #fff;
-  mix-blend-mode: difference;
-}
-.next-project {
-  display: grid;
-  justify-items: center;
-  gap: 32px;
-  padding: 120px 0 160px;
-  text-align: center;
-  border-top: 1px solid var(--fg-3);
-}
-.next-link {
-  display: grid;
-  justify-items: center;
-  gap: 28px;
-}
-.next-media {
-  display: block;
-  width: min(420px, 70vw);
-  overflow: hidden;
-}
-.next-media img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: transform 0.9s var(--ease);
-}
-.next-link:hover .next-media img {
-  transform: scale(1.06);
-}
-
 /* ── Work page (/work/[slug]) ───────────────────────────── */
 /* One screen longer than the images need: the text stays put while .work-next slides over it. */
 .work-intro {
@@ -1093,6 +896,30 @@ html[data-js] .split-inner {
   height: 100svh;
   padding: 0 24px;
 }
+/* Hidden until ScrollHint sets data-shown, so it never shows without JS. */
+.scroll-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.5s var(--ease);
+  pointer-events: none;
+}
+.scroll-hint[data-shown] {
+  opacity: 1;
+}
+.scroll-hint svg {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-hint svg {
+    animation: scroll-hint-bob 1.1s ease-in-out infinite alternate;
+  }
+}
+@keyframes scroll-hint-bob {
+  from { transform: translateY(-8px); }
+}
 .work-text {
   display: grid;
   gap: clamp(16px, 2vw, 32px);
@@ -1143,64 +970,6 @@ html[data-js] .slab-text {
   }
 }
 
-/* ── Information ────────────────────────────────────────── */
-.info {
-  display: grid;
-  gap: clamp(72px, 9vw, 140px);
-  padding: 160px 24px 160px;
-}
-.info-section {
-  display: grid;
-  gap: 16px;
-}
-@media (min-width: 900px) {
-  .info-section {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 24px;
-  }
-  .info-label {
-    grid-column: 1 / span 3;
-    padding-top: 0.6em;
-  }
-  .info-body {
-    grid-column: 4 / span 7;
-  }
-}
-.inline-link {
-  font-style: italic;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-  transition: text-decoration-color 0.3s var(--ease);
-}
-.inline-link:hover {
-  text-decoration-color: transparent;
-}
-.info-portrait {
-  width: min(420px, 80vw);
-}
-@media (min-width: 900px) {
-  .info-portrait {
-    margin-left: calc(25% + 6px);
-  }
-}
-.recognitions li {
-  display: grid;
-  grid-template-columns: 7em 1fr;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--fg-3);
-}
-.recognitions li:first-child {
-  border-top: 1px solid var(--fg-3);
-}
-.socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  font-size: clamp(22px, 2.4vw, 34px);
-}
-
 /* Review fixes: words never break inside; long captions stay on one line. */
 .hero-word {
   display: inline-block;
@@ -1215,4 +984,92 @@ html[data-js] .slab-text {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* ── Information ────────────────────────────────────────── */
+.inline-link {
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.3s var(--ease);
+}
+.inline-link:hover {
+  text-decoration-color: transparent;
+}
+
+/* Without JS: the photo, then plain paragraphs. FlowPage places both once it has measured them. */
+.flow-page {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 24px) 24px 24px;
+  overflow: clip;
+  font-size: 20px;
+}
+.flow-photo {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto 24px;
+}
+.flow-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.flow-photo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.flow-photo[data-depth] canvas {
+  visibility: visible;
+}
+.flow-photo[data-depth] img {
+  visibility: hidden;
+}
+.flow-word {
+  white-space: pre-wrap;
+}
+.flow-page[data-laid] {
+  padding: 0;
+}
+.flow-page[data-laid] .flow-photo {
+  position: absolute;
+  max-width: none;
+  margin: 0;
+}
+.flow-page[data-laid] .flow-word {
+  position: absolute;
+  white-space: pre;
+}
+/* A word split across two lines: the hyphen is not part of the text, and the rest stands elsewhere. */
+.flow-word > [data-hyphen]::after {
+  content: "-" / "";
+}
+.flow-tail {
+  position: absolute;
+}
+html[data-js] .flow-photo,
+html[data-js] .flow-word {
+  opacity: 0;
+}
+/* A link's words are placed one by one, so they carry its underline and focus ring themselves
+   (on the inner span: the outer one includes the trailing space). */
+.flow-page[data-laid] .inline-link .flow-word > span {
+  text-decoration: underline 1px;
+  text-decoration-color: inherit;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.3s var(--ease);
+}
+.flow-page[data-laid] .inline-link:hover .flow-word > span {
+  text-decoration-color: transparent;
+}
+.flow-page[data-laid] .inline-link:focus-visible {
+  outline: none;
+}
+.flow-page[data-laid] .inline-link:focus-visible .flow-word > span {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
 }

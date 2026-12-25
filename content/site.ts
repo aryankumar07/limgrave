@@ -24,10 +24,27 @@ export const site: Site = {
       { text: "the industry", href: "https://example.com/" },
       ".",
     ],
+    // REPLACE: filler, so the Information page has about the length it is designed for (250–300 words).
+    [
+      "Most projects begin with a conversation and a handful of rough drawings. From there the work moves quickly into the browser, because a page only shows what it wants to be once it can be scrolled, clicked and resized. Small prototypes answer the difficult questions early: how a transition should feel, how much a headline can carry, and which details are worth keeping when everything else is taken away.",
+    ],
+    [
+      "They care about the parts of a website that are easy to overlook. The way letters settle into place, the pause before an image appears, the sound a button does not make. Good software should feel calm and quick, work on an old phone, and still leave room for a surprise now and then.",
+    ],
+    [
+      "Away from the screen they are usually outside, walking uphill with a heavy backpack and a camera, looking for the next ridge. Mountains are a useful reminder that the slow route is often the interesting one, and that a long climb is only a great many small steps in the same direction.",
+    ],
   ],
   portrait: {
     ...picsum("portrait-you", 900, 1200, "Portrait of Aryan"),
     caption: "Fig. 01",
+  },
+  cutout: {
+    src: "/information/cutout.webp",
+    depth: "/information/depth.webp",
+    w: 1600,
+    h: 976,
+    alt: "Aryan in front of snowy mountains",
   },
   practice: {
     items: ["Websites & platforms", "Interactive experiences", "Design systems", "Motion & prototypes"],

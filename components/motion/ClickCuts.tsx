@@ -3,10 +3,9 @@ import { useEffect } from "react";
 import { CUTS, cutFamily, snapSchedule, spacingToWidth } from "@/lib/cuts";
 import { prefersReducedMotion } from "@/lib/media";
 
-const TARGETS = ".u-link, .inline-link, .next-link";
+const TARGETS = ".u-link, .inline-link";
 
 const linkOf = (e: Event) => (e.target as Element | null)?.closest?.<HTMLElement>(TARGETS);
-const textOf = (link: HTMLElement) => link.querySelector<HTMLElement>(".next-title") ?? link;
 const faceOf = (cs: CSSStyleDeclaration) => `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize}`;
 const loadCuts = (face: string) =>
   Promise.all(CUTS.map((_, c) => document.fonts.load(`${face} ${cutFamily(c)}`))).catch(() => {});
@@ -63,14 +62,13 @@ export function ClickCuts() {
 
     const start = (link: HTMLElement) => {
       if (link.hasAttribute("data-own-cuts") || prefersReducedMotion()) return;
-      const el = textOf(link);
-      if (!running.has(el)) void play(el);
+      if (!running.has(link)) void play(link);
     };
 
     // Fetch the cuts on hover, so the first press snaps without waiting for fonts.
     const onOver = (e: PointerEvent) => {
       const link = linkOf(e);
-      if (link && !prefersReducedMotion()) void loadCuts(faceOf(getComputedStyle(textOf(link))));
+      if (link && !prefersReducedMotion()) void loadCuts(faceOf(getComputedStyle(link)));
     };
     const onDown = (e: PointerEvent) => {
       const link = linkOf(e);

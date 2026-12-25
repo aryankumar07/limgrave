@@ -22,27 +22,13 @@ describe("projects content", () => {
     expect(getNextProject(projects[0].slug).slug).toBe(projects[1].slug);
   });
 
-  it("gives every project valid theme colours and enough blocks", () => {
+  it("gives every project valid theme colours and enough images", () => {
     for (const p of projects) {
-      expect(p.theme.bg).toMatch(/^#[0-9a-f]{6}$/i);
-      expect(p.theme.fg).toMatch(/^#[0-9a-f]{6}$/i);
       for (const c of Object.values(p.workTheme)) expect(c).toMatch(/^#[0-9a-f]{6}$/i);
       expect(p.sides).toHaveLength(6);
       expect(p.details.length).toBeGreaterThanOrEqual(1);
       expect(new Set(p.details.map((d) => d.image.src)).size).toBe(p.details.length);
-      expect(p.blocks.length).toBeGreaterThanOrEqual(3);
-      for (const b of p.blocks) {
-        if (b.type === "gallery") {
-          expect(b.images.length).toBeGreaterThanOrEqual(3);
-          expect(b.images.length).toBeLessThanOrEqual(4);
-        }
-      }
     }
-  });
-
-  it("uses every block type somewhere", () => {
-    const types = new Set(projects.flatMap((p) => p.blocks.map((b) => b.type)));
-    expect([...types].sort()).toEqual(["gallery", "image", "image-pair", "text", "text-image"]);
   });
 
   it("contains none of the reference site's identity", () => {
@@ -64,14 +50,12 @@ describe("picsum", () => {
 describe("isKnownProjectPath", () => {
   it("accepts known project slugs, with or without a trailing slash", async () => {
     const { isKnownProjectPath } = await import("./projects");
-    expect(isKnownProjectPath("/project/revord")).toBe(true);
-    expect(isKnownProjectPath("/project/revord/")).toBe(true);
     expect(isKnownProjectPath("/work/revord")).toBe(true);
+    expect(isKnownProjectPath("/work/revord/")).toBe(true);
   });
   it("rejects unknown slugs and deeper paths", async () => {
     const { isKnownProjectPath } = await import("./projects");
-    expect(isKnownProjectPath("/project/nope")).toBe(false);
     expect(isKnownProjectPath("/work/nope")).toBe(false);
-    expect(isKnownProjectPath("/project/revord/extra")).toBe(false);
+    expect(isKnownProjectPath("/work/revord/extra")).toBe(false);
   });
 });

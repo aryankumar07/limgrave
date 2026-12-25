@@ -7,6 +7,7 @@ import { themeScript } from "@/lib/projectTheme";
 import { splitLines } from "@/lib/work/lines";
 import { MAX_WIDTH_SVH, SECTION_SVH } from "@/lib/work/slots";
 import { NextFooter } from "./NextFooter";
+import { ScrollHint } from "./ScrollHint";
 import { SideImages } from "./SideImages";
 import { SlabLines, SlabText } from "./SlabText";
 import { Tiles } from "./Tiles";
@@ -39,6 +40,7 @@ export async function WorkContent({ params }: { params: Promise<{ slug: string }
               <SlabLines lines={splitLines(project.teaser)} />
             </p>
           </SlabText>
+          <ScrollHint key={`hint-${slug}`} />
         </div>
       </section>
       {/* The footer's colour, which shows at the sides once the tiles shrink. */}

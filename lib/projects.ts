@@ -15,8 +15,8 @@ export function getNextProject(slug: string): Project {
   return projects[(i + 1) % projects.length];
 }
 
-/** True for `/project/<known-slug>` or `/work/<known-slug>` (optional trailing slash). Used by proxy.ts to 404 early. */
+/** True for `/work/<known-slug>` (optional trailing slash). Used by proxy.ts to 404 early. */
 export function isKnownProjectPath(pathname: string): boolean {
-  const m = /^\/(?:project|work)\/([^/]+)\/?$/.exec(pathname);
+  const m = /^\/work\/([^/]+)\/?$/.exec(pathname);
   return !!m && projects.some((p) => p.slug === decodeURIComponent(m[1]));
 }
