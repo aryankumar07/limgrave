@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { getNextProject, getProject, getProjects } from "./projects";
-import { picsum } from "./img";
 import { site } from "@/content/site";
 
 describe("projects content", () => {
@@ -33,17 +32,6 @@ describe("projects content", () => {
 
   it("contains none of the reference site's identity", () => {
     expect(JSON.stringify({ site, projects })).not.toMatch(/yannice|berthault/i);
-  });
-});
-
-describe("picsum", () => {
-  it("builds a seeded picsum URL", () => {
-    expect(picsum("a", 800, 600, "x")).toEqual({
-      src: "https://picsum.photos/seed/a/800/600",
-      w: 800,
-      h: 600,
-      alt: "x",
-    });
   });
 });
 

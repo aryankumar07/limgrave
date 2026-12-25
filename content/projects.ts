@@ -1,19 +1,9 @@
-// Images: drop files in public/projects/<slug>/ named cover, a to f (the small images beside the
-// title on /work/<slug>), or tile-1, tile-2… (one per entry in details, on /work/<slug>);
-// any missing one shows a picsum placeholder. Open items in the copy are marked REPLACE.
+// Images: every project needs files in public/projects/<slug>/ named cover, a to f (the small images
+// beside the title on /work/<slug>), and tile-1, tile-2… (one per entry in details, on /work/<slug>).
 // Order here is the order on the homepage. No page shows summary, year, with, client, role, stack,
 // awards or body at the moment.
 import type { StaticImageData } from "next/image";
-import { picsum } from "@/lib/img";
 import type { Img, Project } from "./types";
-
-/** Cover sizes cycle through four aspect ratios so the home canvas feels varied. */
-const COVERS: [number, number][] = [
-  [1200, 900], // 4:3
-  [900, 1200], // 3:4
-  [1000, 1000], // 1:1
-  [1280, 720], // 16:9
-];
 
 /** Imported, so sizes are read from the files and a replaced file gets a new URL, not a stale copy. */
 const FILES = import.meta.glob<StaticImageData>(
@@ -21,10 +11,10 @@ const FILES = import.meta.glob<StaticImageData>(
   { eager: true, import: "default" },
 );
 
-/** The project's own image called `name`, or a placeholder of the given size. */
-function photo(slug: string, name: string, w: number, h: number, alt: string): Img {
+/** The project's own image called `name`. */
+function photo(slug: string, name: string, alt: string): Img {
   const path = Object.keys(FILES).find((k) => k.startsWith(`/public/projects/${slug}/${name}.`));
-  if (!path) return picsum(`${slug}-${name}`, w, h, alt);
+  if (!path) throw new Error(`Missing image: public/projects/${slug}/${name} (.jpg, .jpeg, .png or .webp)`);
   const file = FILES[path];
   return { src: file.src, w: file.width, h: file.height, alt };
 }
@@ -33,13 +23,12 @@ type Seed = Omit<Project, "cover" | "sides" | "details"> & {
   details: { title: string; body: string }[];
 };
 
-function build(p: Seed, i: number): Project {
-  const [cw, ch] = COVERS[i % COVERS.length];
+function build(p: Seed): Project {
   return {
     ...p,
-    cover: photo(p.slug, "cover", cw, ch, `${p.title} cover`),
-    sides: ["a", "b", "c", "d", "e", "f"].map((n) => photo(p.slug, n, 900, 1100, `Project image ${n}`)),
-    details: p.details.map((d, n) => ({ ...d, image: photo(p.slug, `tile-${n + 1}`, 1200, 1500, d.title) })),
+    cover: photo(p.slug, "cover", `${p.title} cover`),
+    sides: ["a", "b", "c", "d", "e", "f"].map((n, i) => photo(p.slug, n, `${p.title} image ${i + 1}`)),
+    details: p.details.map((d, n) => ({ ...d, image: photo(p.slug, `tile-${n + 1}`, d.title) })),
   };
 }
 
@@ -152,7 +141,7 @@ const seeds: Seed[] = [
     teaser: "My first portfolio, from college, kept exactly as I built it.",
     summary: "Where it started, preserved with all of its quirks.",
     tags: ["web", "portfolio"],
-    year: "2024", // REPLACE: a guess, the source for this site was not available
+    year: "2024",
     stack: "React, Vite",
     link: "https://grace.tarnished.fyi",
     workTheme: { bg: "#4a2118", fg: "#f6e3d0", accent: "#e08a4f" },

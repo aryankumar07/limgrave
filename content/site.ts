@@ -1,13 +1,11 @@
-// REPLACE: apart from socials and bio, this file is placeholder content — swap in your own details.
-import { picsum } from "@/lib/img";
 import type { Site } from "./types";
 
 export const site: Site = {
   name: "Aryan",
   role: "Software developer",
   tagline: "Software developer. Yes, you can click that.",
-  email: "hello@example.com",
-  location: "Your City",
+  email: "aryan.pageme@gmail.com",
+  location: "Bengaluru",
   socials: [
     // Lowercase: on /information these letters fly in from the bio, which has few capitals.
     { label: "twitter", href: "https://x.com/Monkey_d_aryan" },
@@ -58,10 +56,6 @@ export const site: Site = {
       ". No, I won't tell you where they are.",
     ],
   ],
-  portrait: {
-    ...picsum("portrait-you", 900, 1200, "Portrait of Aryan"),
-    caption: "Fig. 01",
-  },
   cutout: {
     src: "/information/cutout.webp",
     depth: "/information/depth.webp",
@@ -69,20 +63,6 @@ export const site: Site = {
     h: 976,
     alt: "Aryan in front of snowy mountains",
   },
-  practice: {
-    items: ["Websites & platforms", "Interactive experiences", "Design systems", "Motion & prototypes"],
-    statement:
-      "A practice built on craft and curiosity: every project is a chance to find the one interaction that makes it memorable, then make it feel effortless.",
-  },
-  clients: Array.from({ length: 20 }, (_, i) => `Client ${["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"][i]}`),
-  recognitions: [
-    { count: "x06", label: "Awwwards — Site of the Day" },
-    { count: "x04", label: "FWA — Site of the Day" },
-    { count: "x09", label: "Awwwards — Honorable Mention" },
-    { count: "x02", label: "CSS Design Awards — Site of the Day" },
-    { count: "2023–", label: "Independent designer & developer" },
-    { count: "2019–23", label: "Senior designer, A Studio" },
-  ],
   // Shown before "Hello" in the first-visit intro; alternate scripts so each cut reads.
   greetings: ["Hola", "Bonjour", "こんにちは", "Ciao", "नमस्ते", "Привет", "你好", "Olá", "안녕하세요", "Hallo", "مرحبا", "Merhaba"],
 };

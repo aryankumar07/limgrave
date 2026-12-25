@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import type { Img } from "@/content/types";
 import { gsap } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/media";
-import { driftRange, MAX_WIDTH_SVH, SECTION_SVH, SLOTS } from "@/lib/work/slots";
+import { driftRange, fitSlot, MAX_WIDTH_SVH, SECTION_SVH, SLOTS } from "@/lib/work/slots";
 
 /**
  * Small images down both sides of the section. They rise with the page by themselves; the tween
@@ -43,19 +43,21 @@ export function SideImages({ images }: { images: Img[] }) {
   return (
     <div ref={ref} className="side-images">
       {images.map((img, i) => {
-        const { side, inset, width, ratio, top } = SLOTS[i];
+        const { side, ratio, top } = SLOTS[i];
+        const { inset, width, maxWidth } = fitSlot(SLOTS[i], img.h / img.w);
         // The last one is placed by its bottom edge, so it leaves just as section two arrives even
         // where images are smaller than the cap.
         const last = i === SLOTS.length - 1;
         const style = {
           [last ? "bottom" : "top"]: `${last ? SECTION_SVH - top - MAX_WIDTH_SVH * ratio : top}svh`,
           [side]: `${inset}vw`,
-          aspectRatio: 1 / ratio,
+          aspectRatio: img.w / img.h,
           "--w": width,
+          "--max-w": `${maxWidth}svh`,
         } as CSSProperties;
         return (
           <div key={img.src} className="side-image" style={style}>
-            <Image src={img.src} alt={img.alt} fill sizes="(max-width: 767px) 35vw, 20vw" />
+            <Image src={img.src} alt={img.alt} fill sizes={`(max-width: 767px) ${Math.ceil(width * 1.8)}vw, ${Math.ceil(width)}vw`} />
           </div>
         );
       })}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getProjects } from "@/lib/projects";
 import { splitLines } from "./lines";
-import { driftRange, MAX_WIDTH_SVH, SECTION_SVH, SLOTS, type Slot } from "./slots";
+import { driftRange, fitSlot, MAX_WIDTH_SVH, SECTION_SVH, SLOTS, type Slot } from "./slots";
 
 describe("splitLines", () => {
   const counts = (n: number) => splitLines(Array(n).fill("w").join(" ")).map((l) => l.split(" ").length);
@@ -39,14 +39,43 @@ describe("driftRange", () => {
   });
 });
 
+describe("fitSlot", () => {
+  it("leaves an image of the slot's own shape as it was", () => {
+    for (const s of SLOTS) {
+      expect(fitSlot(s, s.ratio)).toEqual({ inset: s.inset, width: s.width, maxWidth: MAX_WIDTH_SVH });
+    }
+  });
+
+  it("makes wide images wider and tall ones narrower, over the same area", () => {
+    const area = SLOTS[0].width ** 2 * SLOTS[0].ratio;
+    for (const ratio of [0.6, 1.6]) {
+      const { width } = fitSlot(SLOTS[0], ratio);
+      expect(width ** 2 * ratio).toBeCloseTo(area);
+    }
+  });
+
+  it("keeps every shape on the page and clear of the text", () => {
+    for (const s of SLOTS) {
+      for (const ratio of [0.2, 0.5, 1, 2, 4]) {
+        const { inset, width } = fitSlot(s, ratio);
+        expect(inset).toBeGreaterThanOrEqual(1);
+        expect(inset + width).toBeLessThanOrEqual(27);
+      }
+    }
+  });
+});
+
 describe("SLOTS", () => {
-  /** Top and bottom on screen (in screens) after scrolling `scroll` screens, at the tallest size. */
-  const onScreen = (s: Slot, scroll: number) => {
-    const h = (MAX_WIDTH_SVH * s.ratio) / 100;
-    const center = s.top / 100 + h / 2;
-    const [from, to] = driftRange(center, 1, SECTION_SVH / 100, s.speed);
+  /** From a wide screenshot to a phone screenshot. */
+  const RATIOS = [0.4, 0.75, 1, 1.2, 2.2];
+  /** Top and bottom on screen (in screens) after scrolling `scroll` screens, at the largest size. */
+  const onScreen = (s: Slot, scroll: number, ratio: number) => {
+    const h = (fitSlot(s, ratio).maxWidth * ratio) / 100;
+    // The last one is placed by its bottom edge (see SideImages).
+    const y0 = s === SLOTS.at(-1) ? (s.top + MAX_WIDTH_SVH * s.ratio) / 100 - h : s.top / 100;
+    const [from, to] = driftRange(y0 + h / 2, 1, SECTION_SVH / 100, s.speed);
     const y = from + ((to - from) * scroll) / (SECTION_SVH / 100 - 1);
-    const top = s.top / 100 - scroll + y;
+    const top = y0 - scroll + y;
     return { top, bottom: top + h };
   };
   const end = SECTION_SVH / 100 - 1;
@@ -58,8 +87,10 @@ describe("SLOTS", () => {
 
   it("shows none on landing and none once the text lets go", () => {
     for (const s of SLOTS) {
-      expect(onScreen(s, 0).top).toBeGreaterThanOrEqual(1);
-      expect(onScreen(s, end).bottom).toBeLessThanOrEqual(0);
+      for (const ratio of RATIOS) {
+        expect(onScreen(s, 0, ratio).top).toBeGreaterThanOrEqual(1);
+        expect(onScreen(s, end, ratio).bottom).toBeLessThanOrEqual(0);
+      }
     }
   });
 
@@ -68,9 +99,13 @@ describe("SLOTS", () => {
       const slots = SLOTS.filter((s) => s.side === side);
       for (let scroll = 0; scroll <= end; scroll += 0.05) {
         for (let i = 1; i < slots.length; i++) {
-          const a = onScreen(slots[i - 1], scroll);
-          const b = onScreen(slots[i], scroll);
-          if (a.bottom > 0 && b.top < 1) expect(b.top).toBeGreaterThan(a.bottom);
+          for (const ra of RATIOS) {
+            for (const rb of RATIOS) {
+              const a = onScreen(slots[i - 1], scroll, ra);
+              const b = onScreen(slots[i], scroll, rb);
+              if (a.bottom > 0 && b.top < 1) expect(b.top).toBeGreaterThan(a.bottom);
+            }
+          }
         }
       }
     }

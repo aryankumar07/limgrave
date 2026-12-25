@@ -5,7 +5,7 @@ import { ProjectTheme } from "@/components/project/ProjectTheme";
 import { getNextProject, getProject } from "@/lib/projects";
 import { themeScript } from "@/lib/projectTheme";
 import { splitLines } from "@/lib/work/lines";
-import { MAX_WIDTH_SVH, SECTION_SVH } from "@/lib/work/slots";
+import { SECTION_SVH } from "@/lib/work/slots";
 import { NextFooter } from "./NextFooter";
 import { ScrollHint } from "./ScrollHint";
 import { SideImages } from "./SideImages";
@@ -22,7 +22,6 @@ export async function WorkContent({ params }: { params: Promise<{ slug: string }
   const style = {
     "--accent": accent,
     "--travel": `${SECTION_SVH}svh`,
-    "--max-w": `${MAX_WIDTH_SVH}svh`,
   } as CSSProperties;
 
   return (

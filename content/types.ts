@@ -37,12 +37,8 @@ export type Site = {
   location: string;
   socials: { label: string; href: string }[];
   bio: RichText[];
-  portrait: Img & { caption: string };
   /** The cutout on /information and its depth map (light = near), same size. */
   cutout: Img & { depth: string };
-  practice: { items: string[]; statement: string };
-  clients: string[];
-  recognitions: { count?: string; label: string }[];
   /** Shown in the first-visit intro before the final "Hello" (added by code). */
   greetings: string[];
 };
