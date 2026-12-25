@@ -1073,3 +1073,38 @@ html[data-js] .flow-word {
   outline: 1px solid currentColor;
   outline-offset: 2px;
 }
+
+/* The second screen: social links whose letters fly in from the text above (SocialLinks). */
+.info-page {
+  overflow-x: clip;
+}
+.social-links {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-height: 100svh;
+  padding: 24px 24px 24px 50%;
+  font-size: 50px;
+  line-height: 1.15;
+}
+/* Focusing a link scrolls all the way down, where the words are complete. */
+.social-links a {
+  scroll-margin-bottom: 50svh;
+}
+html[data-js] .social-links .rough-letter {
+  opacity: 0;
+}
+/* On their way the letters pass over the text and its links. */
+html[data-js] .social-links:not([data-formed]) {
+  pointer-events: none;
+}
+/* Letters of the text that have left; a highlight, so the text around them can't move. */
+::highlight(flown-letters) {
+  color: transparent;
+}
+@media (max-width: 767px) {
+  .social-links {
+    padding-left: 24px;
+  }
+}

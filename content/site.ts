@@ -9,9 +9,10 @@ export const site: Site = {
   email: "hello@example.com",
   location: "Your City",
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
-    { label: "Instagram", href: "https://www.instagram.com/" },
-    { label: "GitHub", href: "https://github.com/" },
+    // Lowercase: on /information these letters fly in from the bio, which has few capitals.
+    { label: "twitter", href: "https://x.com/" },
+    { label: "github", href: "https://github.com/" },
+    { label: "linkedin", href: "https://www.linkedin.com/" },
   ],
   bio: [
     [

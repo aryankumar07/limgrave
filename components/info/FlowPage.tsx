@@ -95,7 +95,9 @@ type Props = { paragraphs: RichText[]; photo: Site["cutout"] };
 /**
  * One screen of text wrapped around a cutout photo. The words are real text in reading order; this
  * component only gives each one a position (left/top). The entry animation touches nothing but
- * scale and opacity, so laying out again on resize never disturbs it.
+ * scale and opacity, so laying out again on resize never disturbs it. SocialLinks takes letters from
+ * the text: a `flow:change` event tells it about each new layout and the end of the entry
+ * (`data-entered`).
  */
 export function FlowPage({ paragraphs, photo }: Props) {
   const root = useRef<HTMLElement>(null);
@@ -141,12 +143,17 @@ export function FlowPage({ paragraphs, photo }: Props) {
           if (cut === undefined || !tail) setSplit(word);
           else setSplit(word, word.points[cut], { x: tail.x - x, y: tail.y - y });
         });
+        main.dispatchEvent(new Event("flow:change"));
       };
       layout();
       window.addEventListener("resize", layout);
       cleanups.push(() => window.removeEventListener("resize", layout));
 
-      cleanups.push(onIntroDone(() => cleanups.push(enter(fig, words))));
+      const entered = () => {
+        main.dataset.entered = "";
+        main.dispatchEvent(new Event("flow:change"));
+      };
+      cleanups.push(onIntroDone(() => cleanups.push(enter(fig, words, entered))));
     };
 
     const startDepth = async () => {
@@ -171,6 +178,7 @@ export function FlowPage({ paragraphs, photo }: Props) {
     return () => {
       cancelled = true;
       cleanups.forEach((fn) => fn());
+      delete main.dataset.entered;
     };
   }, [paragraphs, photo]);
 
@@ -214,8 +222,8 @@ function Paragraph({ text }: { text: RichText }) {
 }
 
 /** The photo fades in, then every word grows or shrinks to its size, at random. About 2.5 s. */
-function enter(fig: HTMLElement, words: Word[]): () => void {
-  const tl = gsap.timeline();
+function enter(fig: HTMLElement, words: Word[], onComplete: () => void): () => void {
+  const tl = gsap.timeline({ onComplete });
   if (prefersReducedMotion()) {
     tl.fromTo([fig, ...words.map((w) => w.el)], { opacity: 0 }, { opacity: 1, duration: 0.6 });
   } else {

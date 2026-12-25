@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { FlowPage } from "@/components/info/FlowPage";
+import { SocialLinks } from "@/components/info/SocialLinks";
 import { PageTransition } from "@/components/motion/PageTransition";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -11,7 +13,11 @@ export const metadata: Metadata = {
 export default function Information() {
   return (
     <PageTransition>
-      <FlowPage paragraphs={[...site.bio, [site.practice.statement]]} photo={site.cutout} />
+      <SmoothScroll />
+      <div className="info-page">
+        <FlowPage paragraphs={[...site.bio, [site.practice.statement]]} photo={site.cutout} />
+        <SocialLinks links={site.socials} />
+      </div>
     </PageTransition>
   );
 }
