@@ -12,12 +12,16 @@ const MOUTH_STEPS = TEETH * 2 * 4;
 
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 
-/** A circle that squeezes into a happy arc: its lower half folds up onto the upper one. */
-export function eye([cx, cy]: Pt, r: number, laugh: number): Pt[] {
+/**
+ * A circle that squeezes into a happy arc: its lower half folds up onto the upper one. `shut` (0…1)
+ * closes it the other way, the upper half down onto the lower one like a lid.
+ */
+export function eye([cx, cy]: Pt, r: number, laugh: number, shut = 0): Pt[] {
   return Array.from({ length: EYE_POINTS }, (_, i) => {
     const angle = (i / EYE_POINTS) * 2 * Math.PI;
     const y = Math.sin(angle);
-    return [cx + Math.cos(angle) * r, cy + mix(y, -Math.abs(y) * 0.75, laugh) * r];
+    const lid = mix(y, Math.abs(y) * 0.3, shut);
+    return [cx + Math.cos(angle) * r, cy + mix(lid, -Math.abs(y) * 0.75, laugh) * r];
   });
 }
 

@@ -18,6 +18,13 @@ describe("eye", () => {
     laughing.forEach(([, y]) => expect(y).toBeLessThanOrEqual(100.01));
     expect(size(laughing.map((p) => p[1]))).toBeGreaterThan(20);
   });
+  it("shuts to a line that hangs below its centre, unless it laughs", () => {
+    const shut = eye([100, 100], 50, 0, 1);
+    expect(area(shut)).toBeCloseTo(0);
+    shut.forEach(([, y]) => expect(y).toBeGreaterThanOrEqual(99.99));
+    expect(size(shut.map((p) => p[0]))).toBeCloseTo(100);
+    expect(toPath(eye([100, 100], 50, 1, 1))).toBe(toPath(eye([100, 100], 50, 1)));
+  });
 });
 
 describe("mouth", () => {

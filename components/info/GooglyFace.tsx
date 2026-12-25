@@ -21,6 +21,8 @@ const HOVERED = "a:hover, a:focus-visible";
 /** From this close (px) the cursor makes it nervous: near the face, and near the header's Back link. */
 const FACE_REACH = 120;
 const BACK_REACH = 180;
+/** It shuts its eyes while the cursor is this close to one of them, in the drawing's own units. */
+const EYE_REACH = 35;
 /** Where drops of sweat start (temples and brow) and how far they run. */
 const SWEAT: { from: Pt; way: number }[] = [
   { from: [24, 6], way: 110 },
@@ -34,7 +36,7 @@ const clamp = gsap.utils.clamp(0, 1);
 /**
  * The left half of the second screen of /information: two eyes that follow the cursor and zigzag lips.
  * It laughs while one of the social links before it is hovered. The closer the cursor comes to it or to
- * the Back link, the more its lips wiggle, and it starts to sweat.
+ * the Back link, the more its lips wiggle. Near an eye it shuts both; near the Back link it sweats.
  */
 export function GooglyFace() {
   const root = useRef<SVGSVGElement>(null);
@@ -54,22 +56,22 @@ export function GooglyFace() {
     /** Where the eyes look, in the drawing's own units; trails the cursor a little. */
     const look: Pt = [...MIDDLE];
     let laugh = 0;
-    let nerves = 0;
+    let shut = 0;
+    /** How nervous the cursor makes it near the face, and near the Back link. */
+    let faceNerves = 0;
+    let backNerves = 0;
     /** The lips' own clock, which runs faster with nerves. */
     let lipTime = 0;
 
-    /** How nervous the cursor makes it right now. */
-    const threat = () => {
-      if (!cursor) return 0;
-      const at: Pt = [cursor.x, cursor.y];
-      const near = nearness(at, svg.getBoundingClientRect(), FACE_REACH);
-      return back ? Math.max(near, nearness(at, back.getBoundingClientRect(), BACK_REACH)) : near;
+    /** Quick to get nervous, slow to calm down. */
+    const feel = (nerves: number, el: Element | null, reach: number, deltaMs: number) => {
+      const fear = !still && cursor && el ? nearness([cursor.x, cursor.y], el.getBoundingClientRect(), reach) : 0;
+      return nerves + (fear - nerves) * (1 - Math.exp(-deltaMs / (fear > nerves ? 150 : 600)));
     };
 
-    /** The cursor; without a mouse the eyes wander. */
-    const target = (t: number): Pt => {
-      if (still) return MIDDLE;
-      if (!cursor) return [MIDDLE[0] + 400 * Math.sin(t * 0.9), MIDDLE[1] + 300 * Math.sin(t * 1.4)];
+    /** The cursor in the drawing's own units. */
+    const cursorAt = (): Pt | null => {
+      if (!cursor) return null;
       const box = svg.getBoundingClientRect();
       const { width, height } = svg.viewBox.baseVal;
       // The drawing is centred in its box when that has another shape.
@@ -81,27 +83,31 @@ export function GooglyFace() {
     };
 
     const draw = (time: number, deltaMs: number) => {
+      const at = cursorAt();
       const goal = nav.querySelector(HOVERED) ? 1 : 0;
       laugh = still ? goal : laugh + (goal - laugh) * (1 - Math.exp(-deltaMs / 90));
       const t = still ? 0 : time;
       const seed = Math.floor(t / REDRAW_S);
       const drawn = still ? 1 : clamp((progressOf(section) - DRAW_IN[0]) / (DRAW_IN[1] - DRAW_IN[0]));
 
-      // Quick to get nervous, slow to calm down; a laugh helps at once.
-      const fear = still ? 0 : threat();
-      nerves += (fear - nerves) * (1 - Math.exp(-deltaMs / (fear > nerves ? 150 : 600)));
-      const tense = nerves * (1 - laugh);
+      const close = at && EYES.some((e) => Math.hypot(at[0] - e.at[0], at[1] - e.at[1]) < e.r + EYE_REACH) ? 1 : 0;
+      shut = still ? close : shut + (close - shut) * (1 - Math.exp(-deltaMs / 60));
+
+      faceNerves = feel(faceNerves, svg, FACE_REACH, deltaMs);
+      backNerves = feel(backNerves, back, BACK_REACH, deltaMs);
+      // A laugh helps at once.
+      const tense = Math.max(faceNerves, backNerves) * (1 - laugh);
       if (!still) lipTime += (deltaMs / 1000) * (1 + 4 * tense);
 
       const lips = mouth(MOUTH.at, MOUTH.w, laugh, lipTime, tense);
-      const shapes = [...EYES.map(({ at, r }) => eye(at, r, laugh)), lips];
+      const shapes = [...EYES.map(({ at, r }) => eye(at, r, laugh, shut)), lips];
       lines.forEach((line, i) => {
         line.setAttribute("d", toPath(wobble(shapes[i], WOBBLE, seed + i * 50)));
         line.style.strokeDasharray = drawn < 1 ? `${drawn} 1` : "";
         line.style.visibility = drawn ? "visible" : "hidden";
       });
       lines[2].style.fillOpacity = `${laugh}`;
-      const wet = clamp((tense - 0.25) / 0.4) * clamp((drawn - 0.7) / 0.3);
+      const wet = clamp((backNerves * (1 - laugh) - 0.25) / 0.4) * clamp((drawn - 0.7) / 0.3);
       drops.forEach((el, i) => {
         const { at, size } = sweat(SWEAT[i].from, SWEAT[i].way, t * 0.7 + i / 3);
         const r = DROP_R * size * wet;
@@ -109,7 +115,9 @@ export function GooglyFace() {
         el.setAttribute("d", toPath(wobble(drop(at, r), 1.2, seed + 200 + i * 50)));
       });
 
-      const [x, y] = target(t);
+      // Without a mouse the eyes wander.
+      const wander: Pt = [MIDDLE[0] + 400 * Math.sin(t * 0.9), MIDDLE[1] + 300 * Math.sin(t * 1.4)];
+      const [x, y] = still ? MIDDLE : (at ?? wander);
       const k = 1 - Math.exp(-deltaMs / 80);
       look[0] += (x - look[0]) * k;
       look[1] += (y - look[1]) * k;
@@ -119,7 +127,7 @@ export function GooglyFace() {
         el.setAttribute("cx", `${cx}`);
         el.setAttribute("cy", `${cy}`);
         // They come once the eyes are drawn, and close with them.
-        el.setAttribute("r", `${size * (1 - laugh) * clamp((drawn - 0.7) / 0.3)}`);
+        el.setAttribute("r", `${size * (1 - laugh) * (1 - shut) * clamp((drawn - 0.7) / 0.3)}`);
       });
 
       const jump = still ? 0 : laugh;

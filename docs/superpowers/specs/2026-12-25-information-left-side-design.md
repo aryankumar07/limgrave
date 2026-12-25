@@ -12,8 +12,9 @@ The **face** was kept. The switch is gone. The photo's code is unused in
 stays.
 
 Added later: the closer the cursor comes to the face or to the header's Back link, the faster and higher
-its lips wiggle, and hand-drawn drops of sweat run down its temples and brow. It gets nervous quickly and
-calms down slowly; laughing stops it. Not with reduced motion or on touch screens.
+its lips wiggle. Near either eye, both eyes shut. Near the Back link, hand-drawn drops of sweat run down
+its temples and brow. It gets nervous quickly and calms down slowly; laughing stops it. With reduced
+motion only the eyes shut, at once; on touch screens nothing happens.
 
 The rest of this document describes both versions as they were built for comparing.
 
