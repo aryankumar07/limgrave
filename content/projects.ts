@@ -2,7 +2,7 @@
 // title on /work/<slug>), or tile-1, tile-2… (one per entry in details, on /work/<slug>);
 // any missing one shows a picsum placeholder. Open items in the copy are marked REPLACE.
 // Order here is the order on the homepage. No page shows summary, year, with, client, role, stack,
-// link, awards or body at the moment.
+// awards or body at the moment.
 import type { StaticImageData } from "next/image";
 import { picsum } from "@/lib/img";
 import type { Img, Project } from "./types";

@@ -33,7 +33,7 @@ transitions use React `<ViewTransition>`, not a `TransitionLink`).
 All content lives in `content/site.ts` (identity, Information page) and `content/projects.ts`
 (ordered projects; order = homepage order), typed by `content/types.ts`. Both are placeholders
 marked `REPLACE`. Changing content must not require component changes. No page currently shows the
-project fields `summary`, `year`, `with`, `client`, `role`, `stack`, `link`, `awards` and `body`.
+project fields `summary`, `year`, `with`, `client`, `role`, `stack`, `awards` and `body`.
 Images come from picsum through `lib/img.ts` (`remotePatterns` in `next.config.ts` allows them).
 
 ## Architecture worth knowing before editing

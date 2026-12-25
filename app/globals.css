@@ -927,10 +927,36 @@ html:not([data-js]) .view-switch {
 .work-text .t-lede {
   line-height: 1.3;
 }
-.work-title {
+.work-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
   font-size: clamp(56px, 10vw, 180px);
+}
+.work-title {
+  font-size: inherit;
   line-height: 1;
   letter-spacing: -0.02em;
+}
+/* Decoration only, so screen readers and copied text get the plain name. */
+.work-title .slab-text::before {
+  content: "{ " / "";
+}
+.work-title .slab-text::after {
+  content: " }" / "";
+}
+/* Clips the arrow while it slides in from the bottom left. */
+.work-link {
+  flex: none;
+  width: 0.4em;
+  overflow: clip;
+}
+.work-link svg {
+  display: block;
+  width: 100%;
+}
+html[data-js] .work-link svg {
+  opacity: 0;
 }
 .slab-line {
   position: relative;

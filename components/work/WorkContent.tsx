@@ -33,9 +33,25 @@ export async function WorkContent({ params }: { params: Promise<{ slug: string }
         <SideImages key={`images-${slug}`} images={project.sides} />
         <div className="work-stage">
           <SlabText key={`text-${slug}`} id={slug} className="work-text">
-            <h1 className="work-title">
-              <SlabLines lines={[project.title]} />
-            </h1>
+            <div className="work-heading">
+              <h1 className="work-title">
+                <SlabLines lines={[project.title]} />
+              </h1>
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="work-link"
+                  aria-label={`Visit ${project.title}`}
+                  data-cursor="link"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
+                    <path d="M2 22L21 3M5 3H21V19" />
+                  </svg>
+                </a>
+              )}
+            </div>
             <p className="t-lede">
               <SlabLines lines={splitLines(project.teaser)} />
             </p>
