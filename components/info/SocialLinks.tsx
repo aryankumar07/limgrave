@@ -1,4 +1,5 @@
 "use client";
+import posthog from "posthog-js";
 import { useEffect, useRef } from "react";
 import { RoughText } from "@/components/home/RoughText";
 import type { Site } from "@/content/types";
@@ -89,7 +90,15 @@ export function SocialLinks({ links }: { links: Site["socials"] }) {
     <nav ref={root} className="social-links" aria-label="Social links">
       <p className="social-title">Follow me at</p>
       {links.map(({ label, href }) => (
-        <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} data-cursor="link">
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={label}
+          data-cursor="link"
+          onClick={() => posthog.capture("social_link_clicked", { network: label })}
+        >
           {/* The description has no brackets to take, so these only fade in. */}
           <RoughText text={`{ ${label} }`} />
         </a>

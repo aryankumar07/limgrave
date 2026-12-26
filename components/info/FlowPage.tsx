@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import posthog from "posthog-js";
 import { useEffect, useRef } from "react";
 import type { RichText, Site } from "@/content/types";
 import { gsap } from "@/lib/gsap";
@@ -219,8 +220,17 @@ function Paragraph({ text }: { text: RichText }) {
             </em>
           );
         }
+        const slug = item.href.startsWith("/work/") ? item.href.slice("/work/".length) : undefined;
         return item.href.startsWith("/") ? (
-          <Link key={part} href={item.href} className="inline-link" data-cursor="link">
+          <Link
+            key={part}
+            href={item.href}
+            className="inline-link"
+            data-cursor="link"
+            onClick={() => {
+              if (slug) posthog.capture("project_opened", { project_slug: slug, source: "information_bio" });
+            }}
+          >
             {words}
           </Link>
         ) : (
