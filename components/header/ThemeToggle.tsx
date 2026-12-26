@@ -1,4 +1,5 @@
 "use client";
+import posthog from "posthog-js";
 import { useSyncExternalStore } from "react";
 import { THEME_KEY, type Theme } from "@/lib/theme";
 
@@ -18,6 +19,7 @@ export function ThemeToggle() {
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {}
+    posthog.capture("theme_toggled", { theme: next });
   }
 
   return (

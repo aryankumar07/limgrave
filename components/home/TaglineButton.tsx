@@ -1,6 +1,12 @@
 "use client";
+import posthog from "posthog-js";
 import { useEffect, useRef } from "react";
 import { playSadTrombone } from "@/lib/sadTrombone";
+
+function playTagline() {
+  posthog.capture("tagline_sound_played");
+  playSadTrombone();
+}
 
 /**
  * The line under the name: clicking it plays a sad trombone. It sits behind the canvas, which takes
@@ -15,14 +21,14 @@ export function TaglineButton({ text }: { text: string }) {
       const r = ref.current?.getBoundingClientRect();
       if (!r || !(e.target as Element).matches(".home-canvas")) return;
       const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      if (inside) playSadTrombone();
+      if (inside) playTagline();
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
 
   return (
-    <button ref={ref} type="button" className="tagline-button" onClick={playSadTrombone}>
+    <button ref={ref} type="button" className="tagline-button" onClick={playTagline}>
       {text}
     </button>
   );

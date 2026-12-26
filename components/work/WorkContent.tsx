@@ -7,6 +7,7 @@ import { themeScript } from "@/lib/projectTheme";
 import { splitLines } from "@/lib/work/lines";
 import { SECTION_SVH } from "@/lib/work/slots";
 import { NextFooter } from "./NextFooter";
+import { ProjectLink } from "./ProjectLink";
 import { ScrollHint } from "./ScrollHint";
 import { SideImages } from "./SideImages";
 import { SlabLines, SlabText } from "./SlabText";
@@ -37,18 +38,11 @@ export async function WorkContent({ params }: { params: Promise<{ slug: string }
                 <SlabLines lines={[project.title]} />
               </h1>
               {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="work-link"
-                  aria-label={`Visit ${project.title}`}
-                  data-cursor="link"
-                >
+                <ProjectLink slug={slug} title={project.title} href={project.link}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
                     <path d="M2 22L21 3M5 3H21V19" />
                   </svg>
-                </a>
+                </ProjectLink>
               )}
             </div>
             <p className="t-lede">

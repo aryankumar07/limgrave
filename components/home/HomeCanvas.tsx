@@ -1,4 +1,5 @@
 "use client";
+import posthog from "posthog-js";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { nextFx } from "@/components/name/effects";
 import { HeroName } from "@/components/name/HeroName";
@@ -37,7 +38,10 @@ export function HomeCanvas({ projects, name, tagline }: Props) {
       if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== "l") return;
       if (!isFinePointerDesktop() || prefersReducedMotion()) return;
       e.preventDefault();
-      if (!e.repeat) nextFx();
+      if (!e.repeat) {
+        nextFx();
+        posthog.capture("name_effect_changed");
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

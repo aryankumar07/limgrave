@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import posthog from "posthog-js";
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { Project } from "@/content/types";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -178,6 +179,7 @@ export function NextFooter({ project }: { project: Project }) {
           className="next-name-link"
           aria-label={`Next project: ${project.title}`}
           data-cursor="view"
+          onClick={() => posthog.capture("project_opened", { project_slug: project.slug, source: "next_footer" })}
         >
           <NextName name={project.title} />
         </Link>

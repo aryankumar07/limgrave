@@ -1,4 +1,5 @@
 "use client";
+import posthog from "posthog-js";
 import { useRef, useState } from "react";
 import { SNAP_HOLD_MS, cutFamily, snapSchedule } from "@/lib/cuts";
 import { isFinePointerDesktop, prefersReducedMotion } from "@/lib/media";
@@ -12,14 +13,19 @@ export function ContactLink({ email }: { email: string }) {
   const busy = useRef(false);
 
   async function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
-    if (!isFinePointerDesktop() || busy.current) return;
+    if (!isFinePointerDesktop() || busy.current) {
+      posthog.capture("contact_email_clicked", { method: "mailto" });
+      return;
+    }
     e.preventDefault();
     try {
       await navigator.clipboard.writeText(email);
     } catch {
+      posthog.capture("contact_email_clicked", { method: "mailto" });
       window.location.href = `mailto:${email}`;
       return;
     }
+    posthog.capture("contact_email_clicked", { method: "clipboard" });
     busy.current = true;
     if (prefersReducedMotion()) {
       setLabel("Copied");

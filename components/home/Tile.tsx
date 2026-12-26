@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import posthog from "posthog-js";
 import type { Project } from "@/content/types";
 import { RoughText } from "./RoughText";
 
@@ -18,6 +19,13 @@ export function Tile({ project, index, duplicate = false }: Props) {
       data-cursor="view"
       data-index={index}
       draggable={false}
+      onClick={(e) =>
+        posthog.capture("project_opened", {
+          project_slug: project.slug,
+          source: "home_canvas",
+          view: e.currentTarget.closest<HTMLElement>(".home-canvas")?.dataset.view,
+        })
+      }
       aria-hidden={duplicate || undefined}
       tabIndex={duplicate ? -1 : undefined}
     >
