@@ -185,6 +185,7 @@ export function FlowPage({ paragraphs, photo }: Props) {
 
   return (
     <main ref={root} className="flow-page">
+      <h1 className="sr-only">Information</h1>
       <figure ref={figure} className="flow-photo">
         <Image ref={image} src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} unoptimized preload />
         <canvas ref={canvas} aria-hidden />

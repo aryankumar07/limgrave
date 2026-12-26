@@ -10,7 +10,7 @@ import { getProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: `Information — ${site.name}`,
-  description: `${site.name}, ${site.role}, ${site.location}.`,
+  description: site.descriptions.information,
 };
 
 /** Covers of the projects the description links to. */

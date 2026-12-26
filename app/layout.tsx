@@ -12,7 +12,14 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: `${site.name} — ${site.role}`,
-  description: `Portfolio of ${site.name}, ${site.role.toLowerCase()}.`,
+  description: site.descriptions.home,
+  metadataBase: new URL(site.url),
+  // "./" is the current page. Pages must not set openGraph: it would replace all of this and the image.
+  // Next fills in each page's own title and description.
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", url: "./", siteName: site.name, locale: "en_US" },
+  twitter: { card: "summary_large_image" },
+  robots: { "max-image-preview": "large" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

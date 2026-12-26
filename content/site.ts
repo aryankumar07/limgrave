@@ -3,6 +3,13 @@ import type { Site } from "./types";
 export const site: Site = {
   name: "Aryan",
   role: "Software developer",
+  // TODO: placeholder. Set the real domain before launch, or search engines get sent to example.com.
+  url: "https://example.com",
+  descriptions: {
+    home: "Portfolio of Aryan, a software developer in Bengaluru who builds desktop apps, web libraries and terminal tools with React, TypeScript and Go.",
+    information:
+      "About Aryan, a software developer in Bengaluru, India: work at UIDAI and YogLabs AI, and side projects like Revord, Drapes and Jsawn.",
+  },
   tagline: "Software developer. Yes, you can click that.",
   email: "aryan.pageme@gmail.com",
   location: "Bengaluru",
